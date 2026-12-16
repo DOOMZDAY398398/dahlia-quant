@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" width="960" height="456" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <rect width="960" height="456" rx="14" fill="#0f172a"/>
+  <rect x="0" y="0" width="960" height="5" rx="2" fill="#2dd4bf"/>
+
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#f8fafc">Dahlia Market Desk · Quantitative Research, Risk &amp; Anti-Leakage Backtest Suite</text>
+  <text x="28" y="53" font-size="12" fill="#94a3b8">Node.js 22 Zero-Dependency Engine (v0.6.7) · Point-in-Time Universe · Walk-Forward &amp; Block Bootstrap 95% CI · Simulation Only</text>
+
+  <!-- KPI Cards -->
+  <g transform="translate(28,68)">
+    <rect width="214" height="62" rx="10" fill="#1e293b" stroke="#334155"/>
+    <text x="14" y="23" font-size="10.5" fill="#94a3b8">ZERO-DEPENDENCY CORE</text>
+    <text x="14" y="49" font-size="22" font-weight="700" fill="#2dd4bf">31 Modules</text>
+
+    <rect x="230" width="214" height="62" rx="10" fill="#1e293b" stroke="#334155"/>
+    <text x="244" y="23" font-size="10.5" fill="#94a3b8">CLOUD CI TEST SUITE</text>
+    <text x="244" y="49" font-size="22" font-weight="700" fill="#4ade80">146 Passing</text>
+
+    <rect x="460" width="214" height="62" rx="10" fill="#1e293b" stroke="#334155"/>
+    <text x="474" y="23" font-size="10.5" fill="#94a3b8">MULTI-MARKET BACKTEST SPAN</text>
+    <text x="474" y="49" font-size="22" font-weight="700" fill="#38bdf8">12.8–14.8 Yrs</text>
+
+    <rect x="690" width="214" height="62" rx="10" fill="#1e293b" stroke="#334155"/>
+    <text x="704" y="23" font-size="10.5" fill="#94a3b8">BEST RISK-ADJUSTED SHARPE</text>
+    <text x="704" y="49" font-size="22" font-weight="700" fill="#fb923c">0.96 (Global)</text>
+  </g>
+
+  <!-- Left Panel: All-Weather & Momentum Backtests -->
+  <rect x="28" y="146" width="446" height="286" rx="10" fill="#111c30" stroke="#1e293b"/>
+  <text x="44" y="168" font-size="13" font-weight="600" fill="#f8fafc">Multi-Market Empirical Backtests (2012–2026 · Cost Stressed)</text>
+  
+    <text x="44" y="192" font-size="11.5" font-weight="600" fill="#f8fafc">AW_GLOBAL_TREND (12.8y)</text>
+    <text x="458" y="192" font-size="10.5" fill="#94a3b8" text-anchor="end">Sharpe 0.96 · Calmar 0.83 · 41 WF</text>
+    <rect x="44" y="200" width="210" height="10" rx="3" fill="#1e293b"/>
+    <rect x="44" y="200" width="72.3" height="10" rx="3" fill="#2dd4bf"/>
+    <text x="122.3" y="209" font-size="9.5" fill="#5eead4">CAGR 7.57% (2×Cost 7.29%)</text>
+    <rect x="44" y="214" width="210" height="10" rx="3" fill="#1e293b"/>
+    <rect x="44" y="214" width="86.6" height="10" rx="3" fill="#f43f5e"/>
+    <text x="136.6" y="223" font-size="9.5" fill="#fda4af">MaxDD 9.07%</text>
+    
+    <text x="44" y="248" font-size="11.5" font-weight="600" fill="#f8fafc">AW_US_TREND (14.8y)</text>
+    <text x="458" y="248" font-size="10.5" fill="#94a3b8" text-anchor="end">Sharpe 0.87 · Calmar 0.55 · 48 WF</text>
+    <rect x="44" y="256" width="210" height="10" rx="3" fill="#1e293b"/>
+    <rect x="44" y="256" width="81.6" height="10" rx="3" fill="#2dd4bf"/>
+    <text x="131.6" y="265" font-size="9.5" fill="#5eead4">CAGR 8.55% (2×Cost 8.39%)</text>
+    <rect x="44" y="270" width="210" height="10" rx="3" fill="#1e293b"/>
+    <rect x="44" y="270" width="148.2" height="10" rx="3" fill="#f43f5e"/>
+    <text x="198.2" y="279" font-size="9.5" fill="#fda4af">MaxDD 15.53%</text>
+    
+    <text x="44" y="304" font-size="11.5" font-weight="600" fill="#f8fafc">AW_CN_TREND (12.9y)</text>
+    <text x="458" y="304" font-size="10.5" fill="#94a3b8" text-anchor="end">Sharpe 0.86 · Calmar 1.00 · 38 WF</text>
+    <rect x="44" y="312" width="210" height="10" rx="3" fill="#1e293b"/>
+    <rect x="44" y="312" width="58.0" height="10" rx="3" fill="#2dd4bf"/>
+    <text x="108.0" y="321" font-size="9.5" fill="#5eead4">CAGR 6.08% (2×Cost 5.83%)</text>
+    <rect x="44" y="326" width="210" height="10" rx="3" fill="#1e293b"/>
+    <rect x="44" y="326" width="57.8" height="10" rx="3" fill="#f43f5e"/>
+    <text x="107.8" y="335" font-size="9.5" fill="#fda4af">MaxDD 6.06%</text>
+    
+    <text x="44" y="360" font-size="11.5" font-weight="600" fill="#f8fafc">MOM_US_12_1 (14.6y)</text>
+    <text x="458" y="360" font-size="10.5" fill="#94a3b8" text-anchor="end">Sharpe 0.73 · Calmar 0.58 · 47 WF</text>
+    <rect x="44" y="368" width="210" height="10" rx="3" fill="#1e293b"/>
+    <rect x="44" y="368" width="112.6" height="10" rx="3" fill="#2dd4bf"/>
+    <text x="162.6" y="377" font-size="9.5" fill="#5eead4">CAGR 11.80% (2×Cost 11.41%)</text>
+    <rect x="44" y="382" width="210" height="10" rx="3" fill="#1e293b"/>
+    <rect x="44" y="382" width="195.5" height="10" rx="3" fill="#f43f5e"/>
+    <text x="245.5" y="391" font-size="9.5" fill="#fda4af">MaxDD 20.48%</text>
+    
+  <text x="44" y="420" font-size="9.5" fill="#64748b">Walk-Forward (WF) 3Y rolling windows + Double-Cost, Low-Rate &amp; Bond-Shock stress tests</text>
+
+  <!-- Right Top: Three-Bucket Table -->
+  <rect x="494" y="146" width="438" height="190" rx="10" fill="#111c30" stroke="#1e293b"/>
+  <text x="512" y="168" font-size="13" font-weight="600" fill="#f8fafc">Three-Bucket Allocation vs Benchmarks ($100K Lump Sum)</text>
+  <text x="512" y="185" font-size="9.5" fill="#64748b">STRATEGY</text>
+  <text x="720" y="185" font-size="9.5" fill="#64748b" text-anchor="end">2021–24 RET / DD</text>
+  <text x="845" y="185" font-size="9.5" fill="#64748b" text-anchor="end">2025–26 RET / DD</text>
+  <text x="916" y="185" font-size="9.5" fill="#64748b" text-anchor="end">CALMAR</text>
+  
+    <text x="512" y="200" font-size="11" font-weight="600" fill="#2dd4bf">TB_CORE (Three-Bucket)</text>
+    <text x="720" y="200" font-size="10.5" fill="#e2e8f0" text-anchor="end">+55.6% / -18.3%</text>
+    <text x="845" y="200" font-size="10.5" fill="#e2e8f0" text-anchor="end">+31.6% / -11.3%</text>
+    <text x="916" y="200" font-size="10.5" font-weight="700" fill="#2dd4bf" text-anchor="end">1.34</text>
+    <line x1="512" y1="210" x2="916" y2="210" stroke="#1e293b" stroke-width="1"/>
+    
+    <text x="512" y="234" font-size="11" font-weight="600" fill="#38bdf8">TB_BARBELL</text>
+    <text x="720" y="234" font-size="10.5" fill="#e2e8f0" text-anchor="end">+54.4% / -20.9%</text>
+    <text x="845" y="234" font-size="10.5" fill="#e2e8f0" text-anchor="end">+27.7% / -13.0%</text>
+    <text x="916" y="234" font-size="10.5" font-weight="700" fill="#38bdf8" text-anchor="end">1.03</text>
+    <line x1="512" y1="244" x2="916" y2="244" stroke="#1e293b" stroke-width="1"/>
+    
+    <text x="512" y="268" font-size="11" font-weight="600" fill="#94a3b8">BH_70_30 (70/30 Bench)</text>
+    <text x="720" y="268" font-size="10.5" fill="#e2e8f0" text-anchor="end">+52.7% / -16.9%</text>
+    <text x="845" y="268" font-size="10.5" fill="#e2e8f0" text-anchor="end">+21.6% / -11.6%</text>
+    <text x="916" y="268" font-size="10.5" font-weight="700" fill="#94a3b8" text-anchor="end">0.91</text>
+    <line x1="512" y1="278" x2="916" y2="278" stroke="#1e293b" stroke-width="1"/>
+    
+    <text x="512" y="302" font-size="11" font-weight="600" fill="#94a3b8">BH_100 (100% Equity)</text>
+    <text x="720" y="302" font-size="10.5" fill="#e2e8f0" text-anchor="end">+69.7% / -23.0%</text>
+    <text x="845" y="302" font-size="10.5" fill="#e2e8f0" text-anchor="end">+27.5% / -16.6%</text>
+    <text x="916" y="302" font-size="10.5" font-weight="700" fill="#94a3b8" text-anchor="end">0.80</text>
+    <line x1="512" y1="312" x2="916" y2="312" stroke="#1e293b" stroke-width="1"/>
+    
+
+  <!-- Right Bottom: Scientific Rigor & Risk Guardrails -->
+  <rect x="494" y="346" width="438" height="86" rx="10" fill="#111c30" stroke="#1e293b"/>
+  <text x="512" y="366" font-size="12.5" font-weight="600" fill="#f8fafc">Statistical Rigor &amp; Risk Controls</text>
+  <text x="512" y="385" font-size="10.5" fill="#cbd5e1">• Anti-Leakage: Point-in-time universe, T+1 09:00 margin visibility, safe JSON DSL</text>
+  <text x="512" y="402" font-size="10.5" fill="#cbd5e1">• Portfolio Risk: Multi-currency CNY/USD ledger, HHI, FX exposure &amp; wᵀΣw volatility</text>
+  <text x="512" y="419" font-size="10.5" fill="#cbd5e1">• Honest Research: Pre-registered protocols; failed blue-chip swings rejected (no p-hacking)</text>
+</svg>
