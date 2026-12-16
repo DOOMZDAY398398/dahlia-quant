@@ -1,0 +1,18 @@
+{
+  "name": "dahlia-market-desk-prototype",
+  "version": "0.6.7-quant-proto.1",
+  "description": "Dahlia Market Desk — Zero-dependency quantitative research, multi-currency paper-trading risk engine, and anti-leakage statistical backtesting platform",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/sync-quant-hub.mjs --serve --auto-refresh 15",
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node scripts/run-demo-audit.mjs",
+    "paper:refresh": "node paper/refresh-live.mjs",
+    "paper:scan": "node -e \"import('./app/market/index.mjs').then(async ({createMarketDesk,registerLiveMarketAdapters})=>{const d=createMarketDesk({dbPath:'./data/golden_triangle_cache.sqlite'});registerLiveMarketAdapters(d.client,{timeoutMs:5000});const {scanBroadMarketOpportunities}=await import('./paper/live-scanner.mjs');const {refreshPaperBundle}=await import('./paper/refresh-live.mjs');const scan=await scanBroadMarketOpportunities(d.client,{market:'ALL',concurrency:5});await refreshPaperBundle({client:d.client,preservePaperBoards:true,scanResult:scan});console.log('扫描完成:',scan.succeeded,'只，达首买观察线:',scan.buyReadyCount,'只，快到买点:',scan.nearBuyCount,'只');})\"",
+    "paper:status:us": "node paper/desk.mjs status US",
+    "paper:status:cn": "node paper/desk.mjs status CN"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

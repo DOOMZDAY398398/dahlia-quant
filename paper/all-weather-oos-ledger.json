@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "strategies": {
+    "AW_US_TREND": {
+      "entries": [
+        {
+          "date": "2026-11-27",
+          "weights": {
+            "SPY.US": 0,
+            "QQQ.US": 0,
+            "GLD.US": 0,
+            "TLT.US": 0
+          },
+          "safeCashPct": 100,
+          "cashWeight": 1,
+          "prices": {
+            "SPY.US": 728.32,
+            "QQQ.US": 650.99,
+            "GLD.US": 334.4,
+            "TLT.US": 81.27
+          },
+          "benchmarkSymbol": "SPY.US",
+          "cashRateAnnual": 0.0415,
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "fee": 0,
+          "regime": "全线跌破护栏 · 100% 避险防守",
+          "previousHash": null,
+          "hash": "54fc61a11b1eb843301a252418766a313d1052eeb2e99c89af6d45800adef4bd"
+        }
+      ]
+    },
+    "MOM_US_12_1": {
+      "entries": [
+        {
+          "date": "2026-11-27",
+          "weights": {
+            "SPY.US": 0.6087392077388376,
+            "QQQ.US": 0.39126079226116245,
+            "GLD.US": 0,
+            "IEF.US": 0,
+            "TLT.US": 0
+          },
+          "safeCashPct": 0,
+          "cashWeight": 0,
+          "prices": {
+            "SPY.US": 728.32,
+            "QQQ.US": 650.99,
+            "GLD.US": 334.4,
+            "IEF.US": 91.66,
+            "TLT.US": 81.27
+          },
+          "benchmarkSymbol": "SPY.US",
+          "cashRateAnnual": 0.0415,
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "fee": 0,
+          "regime": "动量优选持有 Top 2 · 其余观望",
+          "previousHash": null,
+          "hash": "cb059a4143ac821c6515e057cd3c09d155552677144bdeeee0b3b7d9d67b9bc6"
+        }
+      ]
+    },
+    "AW_CN_TREND": {
+      "entries": [
+        {
+          "date": "2026-11-30",
+          "weights": {
+            "510300.SH": 0,
+            "512890.SH": 0.20191613849694345,
+            "518880.SH": 0,
+            "511010.SH": 0.7980838615030564
+          },
+          "safeCashPct": 0,
+          "cashWeight": 0,
+          "prices": {
+            "510300.SH": 4.183,
+            "512890.SH": 1.241,
+            "518880.SH": 7.442,
+            "511010.SH": 141.47
+          },
+          "benchmarkSymbol": "510300.SH",
+          "cashRateAnnual": 0,
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "fee": 0,
+          "regime": "部分触发护栏 · 2 只已切入避险",
+          "previousHash": null,
+          "hash": "728157ab3e817a5311351d481674f4d6081ac616e0211749fbe468ea104f1b66"
+        }
+      ]
+    },
+    "AW_GLOBAL_TREND": {
+      "entries": [
+        {
+          "date": "2026-11-30",
+          "weights": {
+            "VOO.US": 0,
+            "QQQ.US": 0,
+            "512890.SH": 0.22814686518765248,
+            "518880.SH": 0,
+            "511010.SH": 0.7718531348123474
+          },
+          "safeCashPct": 0,
+          "cashWeight": 0,
+          "prices": {
+            "VOO.US": 669.79,
+            "QQQ.US": 650.99,
+            "512890.SH": 1.241,
+            "518880.SH": 7.442,
+            "511010.SH": 141.47
+          },
+          "benchmarkSymbol": "VOO.US",
+          "cashRateAnnual": 0,
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "fee": 0,
+          "regime": "部分触发护栏 · 3 只已切入避险",
+          "previousHash": null,
+          "hash": "3e3bc33dc230be2141099098e21d7e24af6ea13545568fe6882ec2b6f9f54acd"
+        }
+      ]
+    }
+  }
+}

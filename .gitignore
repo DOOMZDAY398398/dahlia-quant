@@ -1,0 +1,33 @@
+# macOS / OS files
+.DS_Store
+._*
+Thumbs.db
+
+# Node / Editor
+node_modules/
+npm-debug.log*
+.vscode/
+.idea/
+
+# Environment & Secrets (never commit real keys or live broker configs)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*secret*
+paper/opend.json
+paper/*live*.json
+
+# Large binary SQLite caches & volatile runtime caches (can be rebuilt via scripts)
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/*_cache.json
+
+# Build artifacts & release archives
+dist/
+macapp/build/
+*.zip
+*.tar.gz

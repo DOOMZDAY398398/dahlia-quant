@@ -1,0 +1,20 @@
+{
+  "group": "CN",
+  "currency": "CNY",
+  "quotes": null,
+  "strategy": {
+    "cash": 100000,
+    "peak": 100000,
+    "paused": false,
+    "positions": {},
+    "trades": [],
+    "reviews": []
+  },
+  "benchmark": {
+    "cash": 100000,
+    "peak": 100000,
+    "paused": false,
+    "positions": {},
+    "trades": []
+  }
+}

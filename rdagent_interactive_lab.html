@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script src="https://www.gstatic.com/quanthub/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-2 space-y-2.5 text-xs">
+    <!-- Top Navigation Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+      <div class="flex items-center gap-1.5">
+        <button id="tab-evo" onclick="switchTab('evo')" class="px-2.5 py-1 rounded font-medium bg-[var(--primary)] text-[var(--primary-foreground)] transition">
+          1. RD-Agent 四轮自主演化台
+        </button>
+        <button id="tab-calc" onclick="switchTab('calc')" class="px-2.5 py-1 rounded font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--card-border)] transition">
+          2. 黄金三角买卖点模拟器 (实时截面)
+        </button>
+      </div>
+      <div id="top-badge" class="font-mono text-[var(--muted-foreground)]">
+        数据源: 2020–2026 真实日线 (SQLite)
+      </div>
+    </div>
+
+    <!-- TAB 1: RD-AGENT EVOLUTION LOOP -->
+    <div id="view-evo" class="space-y-2.5">
+      <!-- Round Selector Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" id="round-buttons">
+          <button onclick="selectRound(0)" id="rbtn-0" class="px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--card)]">
+            R0: 基线 v0 (失败)
+          </button>
+          <span class="text-[var(--muted-foreground)]">→</span>
+          <button onclick="selectRound(1)" id="rbtn-1" class="px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--card)]">
+            R1: H1 (MA200+宽止损)
+          </button>
+          <span class="text-[var(--muted-foreground)]">→</span>
+          <button onclick="selectRound(2)" id="rbtn-2" class="px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--card)]">
+            R2: H2 (MA120趋势回调)
+          </button>
+          <span class="text-[var(--muted-foreground)]">→</span>
+          <button onclick="selectRound(3)" id="rbtn-3" class="px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--card)]">
+            R3: H3 双模态 (OOS过关 🏆)
+          </button>
+        </div>
+        <button id="play-btn" onclick="autoPlayEvolution()" class="px-2.5 py-1 rounded border border-[var(--card-border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">
+          ▶ 自动演进演示
+        </button>
+      </div>
+
+      <!-- KPI Cards Row -->
+      <div class="grid grid-cols-5 gap-2">
+        <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+          <div class="text-[var(--muted-foreground)]">OOS 晋级门禁</div>
+          <div id="kpi-gate" class="font-mono font-bold mt-0.5">—</div>
+          <div id="kpi-trades" class="text-[var(--muted-foreground)] mt-0.5">样本外: — 笔</div>
+        </div>
+        <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+          <div class="text-[var(--muted-foreground)]">扣费胜率 (全/OOS)</div>
+          <div id="kpi-win" class="font-mono font-bold mt-0.5">—</div>
+          <div id="kpi-avgnet" class="text-[var(--muted-foreground)] mt-0.5">均笔: —</div>
+        </div>
+        <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+          <div class="text-[var(--muted-foreground)]">组合净收益 (全样本)</div>
+          <div id="kpi-fullnet" class="font-mono font-bold mt-0.5">—</div>
+          <div id="kpi-oosnet" class="text-[var(--muted-foreground)] mt-0.5">样本外: —</div>
+        </div>
+        <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+          <div class="text-[var(--muted-foreground)]">最大回撤</div>
+          <div id="kpi-dd" class="font-mono font-bold mt-0.5">—</div>
+          <div id="kpi-sl" class="text-[var(--muted-foreground)] mt-0.5">止损触发: —</div>
+        </div>
+        <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+          <div class="text-[var(--muted-foreground)]">RD-Agent 评分</div>
+          <div id="kpi-score" class="font-mono font-bold mt-0.5">—</div>
+          <div id="kpi-ci" class="text-[var(--muted-foreground)] mt-0.5">95% CI: —</div>
+        </div>
+      </div>
+
+      <!-- Two-Column Diagnosis + Per-Symbol Performance -->
+      <div class="grid grid-cols-12 gap-2">
+        <div class="col-span-7 p-2.5 rounded bg-[var(--card)] border border-[var(--card-border)] space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span id="rd-title" class="font-bold text-[var(--foreground)]"></span>
+            <span id="rd-tag" class="px-1.5 py-0.5 rounded font-mono"></span>
+          </div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed" id="rd-hypo"></div>
+          <div class="pt-1 border-t border-[var(--card-border)]">
+            <span class="font-semibold text-[var(--foreground)]">🔍 RD-Agent 归因诊断与下轮指令：</span>
+            <p id="rd-diag" class="text-[var(--muted-foreground)] mt-0.5 leading-relaxed"></p>
+          </div>
+          <div class="pt-1 border-t border-[var(--card-border)] font-mono text-[var(--code-foreground)] truncate" id="rd-dsl"></div>
+        </div>
+
+        <div class="col-span-5 p-2.5 rounded bg-[var(--card)] border border-[var(--card-border)] space-y-1.5">
+          <div class="font-semibold text-[var(--foreground)]">📊 黄金三角单品种净收益 & 胜率</div>
+          <div id="sym-bars" class="space-y-1.5 pt-0.5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE GOLDEN TRIANGLE CALCULATOR -->
+    <div id="view-calc" class="hidden space-y-2.5">
+      <!-- Preset Live Snapshot Selector -->
+      <div class="flex flex-wrap items-center justify-between gap-1.5">
+        <div class="flex flex-wrap items-center gap-1">
+          <span class="text-[var(--muted-foreground)] mr-1">2026-11-13 真实截面快选:</span>
+          <button onclick="loadSnap('IAU.US')" class="px-2 py-0.5 rounded border border-[var(--card-border)] bg-[var(--card)] font-mono">IAU.US (Z=-1.71)</button>
+          <button onclick="loadSnap('560530.SH')" class="px-2 py-0.5 rounded border border-[var(--card-border)] bg-[var(--card)] font-mono">560530摩根A500 (Z=-1.29)</button>
+          <button onclick="loadSnap('QQQ.US')" class="px-2 py-0.5 rounded border border-[var(--card-border)] bg-[var(--card)] font-mono">QQQ.US (Z=-0.71)</button>
+          <button onclick="loadSnap('GOOGL.US')" class="px-2 py-0.5 rounded border border-[var(--card-border)] bg-[var(--card)] font-mono">GOOGL (Z=-0.35)</button>
+          <button onclick="loadSnap('KO.US')" class="px-2 py-0.5 rounded border border-[var(--card-border)] bg-[var(--card)] font-mono">KO (Z=+2.14)</button>
+        </div>
+      </div>
+
+      <!-- Sliders + Live Decision Output -->
+      <div class="grid grid-cols-12 gap-2">
+        <div class="col-span-6 p-2.5 rounded bg-[var(--card)] border border-[var(--card-border)] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold" id="calc-sym-label">标的: IAU.US (美股黄金ETF)</span>
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="checkbox" id="inp-ma120" checked onchange="updateCalc()" class="accent-[var(--primary)]" />
+              <span>Close &gt; MA120 (多头大势)</span>
+            </label>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between">
+              <span class="text-[var(--muted-foreground)]">当前价 / 20日均线 / 标准差σ</span>
+              <span class="font-mono" id="lbl-price-meta">$72.88 / MA20: $75.40 / σ: $1.48</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[var(--muted-foreground)] w-28">Z20 (布林位置%B)</span>
+              <input type="range" id="inp-z20" min="-2.6" max="2.2" step="0.05" value="-1.70" oninput="updateCalc()" class="flex-1 accent-[var(--primary)]" />
+              <span id="val-z20" class="font-mono w-24 text-right">-1.70 (%B:0.08)</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[var(--muted-foreground)] w-28">Wilder RSI(14)</span>
+              <input type="range" id="inp-rsi" min="18" max="82" step="1" value="38" oninput="updateCalc()" class="flex-1 accent-[var(--primary)]" />
+              <span id="val-rsi" class="font-mono w-24 text-right">38.0</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[var(--muted-foreground)] w-28">ΔRSI_3 (左转右拐头)</span>
+              <input type="range" id="inp-drsi" min="-15" max="15" step="0.5" value="-8.0" oninput="updateCalc()" class="flex-1 accent-[var(--primary)]" />
+              <span id="val-drsi" class="font-mono w-24 text-right">-8.0 (未拐头)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-6 p-2.5 rounded bg-[var(--card)] border border-[var(--card-border)] space-y-1.5">
+          <div class="flex items-center justify-between pb-1 border-b border-[var(--card-border)]">
+            <span class="font-semibold">🎯 H3 双模态信号判定 & 四维干脆退出标尺</span>
+            <span id="calc-signal-badge" class="px-2 py-0.5 rounded font-bold"></span>
+          </div>
+          <div id="calc-reason" class="text-[var(--muted-foreground)]"></div>
+          <div class="grid grid-cols-2 gap-1.5 pt-1 font-mono" id="calc-exits"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ROUNDS = [
+      {
+        round: 0,
+        title: "Round 0 · 基线 v0 (无大势过滤 + -3.5%窄止损)",
+        tag: "oosPassed: false",
+        pass: false,
+        isTrades: 76,
+        oosTrades: 47,
+        fullWin: "49.5%",
+        oosWin: "44.0%",
+        avgNet: "-0.58% / OOS -1.27%",
+        fullNet: "-14.08%",
+        oosNet: "-19.19%",
+        dd: "23.61%",
+        slInfo: "止损 32 笔 (32%)",
+        score: "-66.49",
+        ci: "[-1.59%, +0.52%]",
+        hypo: "初始假设：只要 Z20 <= -1.4 且日内/RSI拐头即抄底，设 -3.5% 硬止损、Z20 >= +0.4 止盈。",
+        diag: "【病灶1: 窄止损被洗盘】QQQ/A500 在反弹前夜频繁触及 -3.5% 止损（含隔夜跳空均亏 -4.18%）；【病灶2: 大势盲区】2022 单边熊市无脑买 Z20<=-1.4 等于接飞刀。👉 下轮指令：引入 MA200 大势过滤并放宽止损至 8%。",
+        dsl: "DSL: entry(Z20<=-1.4 & turnUp) | exit(Z20>=0.4 | TP:4% | SL:-3.5% | Hold:8d)",
+        syms: [
+          { name: "QQQ.US (纳指100)", win: 50.0, net: -0.63 },
+          { name: "560530.SH (摩根A500)", win: 46.2, net: -1.14 },
+          { name: "510300.SH (沪深300)", win: 38.5, net: -0.92 },
+          { name: "IAU.US (美股黄金)", win: 45.0, net: -0.16 },
+          { name: "518880.SH (A股黄金)", win: 70.6, net: 0.64 }
+        ]
+      },
+      {
+        round: 1,
+        title: "Round 1 · 演化 H1 (Close > MA200 + 8%宽止损)",
+        tag: "oosPassed: false",
+        pass: false,
+        isTrades: 46,
+        oosTrades: 35,
+        fullWin: "58.0%",
+        oosWin: "57.1%",
+        avgNet: "-0.15% / OOS -0.53%",
+        fullNet: "-7.55%",
+        oosNet: "-9.19%",
+        dd: "10.99%",
+        slInfo: "回撤砍半 (-12.6%)",
+        score: "-33.53",
+        ci: "[-1.07%, +0.65%]",
+        hypo: "演化假设 H1：仅在 200 日均线上方买回撤 (Z20 <= -1.3)，止损放宽至 -8% 防洗盘，回到中轨 (Z20 >= 0) 即兑现。",
+        diag: "【进展】最大回撤从 23.61% 降至 10.99%，胜率升至 58%！【剩余病灶】MA200 偏钝化，且 QQQ 在轻微超卖时反弹动能不足。👉 下轮指令：升级为 MA120 中期趋势过滤 + 叠加 RSI<=42 超卖确认 + 放宽至 12% 灾备止损。",
+        dsl: "DSL: entry(Close>MA200 & Z20<=-1.3 & turnUp) | exit(Z20>=0.0 | TP:4.5% | SL:-8% | Hold:12d)",
+        syms: [
+          { name: "QQQ.US (纳指100)", win: 52.4, net: -0.03 },
+          { name: "560530.SH (摩根A500)", win: 40.0, net: -1.14 },
+          { name: "510300.SH (沪深300)", win: 70.0, net: 0.37 },
+          { name: "IAU.US (美股黄金)", win: 64.3, net: 0.31 },
+          { name: "518880.SH (A股黄金)", win: 75.0, net: 0.78 }
+        ]
+      },
+      {
+        round: 2,
+        title: "Round 2 · 演化 H2 (MA120多头趋势 + RSI<=42 回调)",
+        tag: "OOS仅22笔 (<30笔门禁)",
+        pass: false,
+        isTrades: 42,
+        oosTrades: 22,
+        fullWin: "68.8%",
+        oosWin: "68.2%",
+        avgNet: "+0.32% / OOS -0.44%",
+        fullNet: "+2.80%",
+        oosNet: "-6.12%",
+        dd: "11.71%",
+        slInfo: "QQQ/A500 单品全面翻正",
+        score: "-16.62",
+        ci: "[-0.83%, +1.30%]",
+        hypo: "演化假设 H2：在 Close > MA120 或 MA120 斜率向上时买回调 (Z20 <= -1.2 & RSI <= 42)，回到 Z20 >= +0.2 干脆止盈。",
+        diag: "【重大突破】QQQ 胜率升至 64.3% (均笔 +0.56%)，摩根A500 胜率 100% (均笔 +1.80%)，全样本翻正 (+2.80%)！【门禁拦截】因同时要求 MA120 + RSI<=42，样本外仅 22 笔 (<30 笔门禁)。👉 下轮指令：构建『多头浅回撤 + 空头深恐慌』双模态规则树。",
+        dsl: "DSL: entry((Close>MA120|Slope120>0) & Z20<=-1.2 & RSI<=42) | exit(Z20>=0.2 | Hold:15d)",
+        syms: [
+          { name: "QQQ.US (纳指100)", win: 64.3, net: 0.56 },
+          { name: "560530.SH (摩根A500)", win: 100.0, net: 1.80 },
+          { name: "510300.SH (沪深300)", win: 69.2, net: -0.08 },
+          { name: "IAU.US (美股黄金)", win: 69.2, net: 0.25 },
+          { name: "518880.SH (A股黄金)", win: 78.6, net: 0.91 }
+        ]
+      },
+      {
+        round: 3,
+        title: "Round 3 · 演化 H3 双模态左转右 (正式过关 🏆)",
+        tag: "oosPassed: true (40笔)",
+        pass: true,
+        isTrades: 63,
+        oosTrades: 40,
+        fullWin: "69.9%",
+        oosWin: "75.0%",
+        avgNet: "+0.40% / OOS +0.66%",
+        fullNet: "+10.33%",
+        oosNet: "+5.81%",
+        dd: "11.23%",
+        slInfo: "OOS胜率 75.0%",
+        score: "+116.23",
+        ci: "[-0.41%, +1.26%]",
+        hypo: "终极假设 H3：① 多头期 (Close>MA120) 温和回撤 Z20<=-1.1 即可左转右买；② 空头期只买极端恐慌 (Z20<=-2.0 & RSI<=30)；③ 回到 Z20>=+0.15 立即落袋（不怕卖飞）。",
+        diag: "✅【演化成功】样本外 40 笔 (>=30 笔硬门禁)，样本外胜率高达 75.0%，全样本净收益 +10.33% / 样本外 +5.81%，最大回撤仅 11.23%！已自动写入 ResearchCard 与 LearningService 实证教训。",
+        dsl: "DSL: entry(((Close>MA120 & Z20<=-1.1) | (Z20<=-2.0 & RSI<=30)) & turnUp) | exit(Z20>=0.15)",
+        syms: [
+          { name: "QQQ.US (纳指100)", win: 68.0, net: -0.18 },
+          { name: "560530.SH (摩根A500)", win: 50.0, net: 0.21 },
+          { name: "510300.SH (沪深300)", win: 66.7, net: 0.82 },
+          { name: "IAU.US (美股黄金)", win: 68.4, net: 0.84 },
+          { name: "518880.SH (A股黄金)", win: 76.5, net: 0.88 }
+        ]
+      }
+    ];
+
+    const SNAPSHOTS = {
+      "IAU.US": { label: "IAU.US (美股黄金ETF)", price: 72.88, ma20: 75.61, sigma: 1.48, z20: -1.71, rsi: 38, drsi: -8.0, ma120Up: false, unit: "$" },
+      "560530.SH": { label: "560530.SH (摩根中证A500)", price: 1.019, ma20: 1.051, sigma: 0.016, z20: -2.00, rsi: 32, drsi: -10.4, ma120Up: false, unit: "¥" },
+      "QQQ.US": { label: "QQQ.US (纳指100 ETF)", price: 679.89, ma20: 695.45, sigma: 21.90, z20: -0.71, rsi: 43, drsi: 2.7, ma120Up: false, unit: "$" },
+      "GOOGL.US": { label: "GOOGL.US (谷歌对照)", price: 295.77, ma20: 303.42, sigma: 21.80, z20: -0.35, rsi: 41, drsi: 8.0, ma120Up: false, unit: "$" },
+      "KO.US": { label: "KO.US (可口可乐对照)", price: 99.25, ma20: 94.76, sigma: 2.10, z20: 2.14, rsi: 74, drsi: 5.6, ma120Up: true, unit: "$" }
+    };
+
+    let currentSnapKey = "IAU.US";
+    let playTimer = null;
+
+    function switchTab(tab) {
+      document.getElementById("view-evo").classList.toggle("hidden", tab !== "evo");
+      document.getElementById("view-calc").classList.toggle("hidden", tab !== "calc");
+      const btnEvo = document.getElementById("tab-evo");
+      const btnCalc = document.getElementById("tab-calc");
+      if (tab === "evo") {
+        btnEvo.className = "px-2.5 py-1 rounded font-medium bg-[var(--primary)] text-[var(--primary-foreground)] transition";
+        btnCalc.className = "px-2.5 py-1 rounded font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--card-border)] transition";
+      } else {
+        btnCalc.className = "px-2.5 py-1 rounded font-medium bg-[var(--primary)] text-[var(--primary-foreground)] transition";
+        btnEvo.className = "px-2.5 py-1 rounded font-medium bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--card-border)] transition";
+        updateCalc();
+      }
+    }
+
+    function selectRound(idx) {
+      const d = ROUNDS[idx];
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById("rbtn-" + i);
+        if (i === idx) {
+          b.className = "px-2 py-1 rounded font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]";
+        } else {
+          b.className = "px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]";
+        }
+      }
+
+      const gateEl = document.getElementById("kpi-gate");
+      gateEl.textContent = d.pass ? "✅ 通过 (LIVE)" : "❌ 拦截 (DRAFT)";
+      gateEl.style.color = d.pass ? "var(--success)" : "var(--error)";
+      document.getElementById("kpi-trades").textContent = `IS ${d.isTrades}笔 / OOS ${d.oosTrades}笔`;
+
+      document.getElementById("kpi-win").textContent = `${d.fullWin} / ${d.oosWin}`;
+      document.getElementById("kpi-avgnet").textContent = d.avgNet;
+
+      const fullNetEl = document.getElementById("kpi-fullnet");
+      fullNetEl.textContent = d.fullNet;
+      fullNetEl.style.color = d.fullNet.startsWith("+") ? "var(--success)" : "var(--error)";
+      document.getElementById("kpi-oosnet").textContent = `OOS组合: ${d.oosNet}`;
+
+      document.getElementById("kpi-dd").textContent = d.dd;
+      document.getElementById("kpi-sl").textContent = d.slInfo;
+
+      document.getElementById("kpi-score").textContent = d.score;
+      document.getElementById("kpi-ci").textContent = `CI: ${d.ci}`;
+
+      document.getElementById("rd-title").textContent = d.title;
+      const tagEl = document.getElementById("rd-tag");
+      tagEl.textContent = d.tag;
+      tagEl.style.color = d.pass ? "var(--success)" : "var(--warning)";
+      document.getElementById("rd-hypo").textContent = d.hypo;
+      document.getElementById("rd-diag").textContent = d.diag;
+      document.getElementById("rd-dsl").textContent = d.dsl;
+
+      const symContainer = document.getElementById("sym-bars");
+      symContainer.innerHTML = d.syms.map(s => {
+        const isPos = s.net >= 0;
+        const barW = Math.min(100, Math.max(12, Math.round(s.win)));
+        return `
+          <div class="space-y-0.5">
+            <div class="flex justify-between font-mono">
+              <span>${s.name}</span>
+              <span style="color:${isPos ? 'var(--success)' : 'var(--error)'}">胜率 ${s.win}% | 均笔 ${isPos ? '+' : ''}${s.net.toFixed(2)}%</span>
+            </div>
+            <div class="w-full h-1.5 rounded bg-[var(--background)] overflow-hidden">
+              <div class="h-full rounded transition-all duration-300" style="width:${barW}%; background:${isPos ? 'var(--success)' : 'var(--warning)'}"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function autoPlayEvolution() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+        document.getElementById("play-btn").textContent = "▶ 自动演进演示";
+        return;
+      }
+      let step = 0;
+      selectRound(0);
+      document.getElementById("play-btn").textContent = "⏸ 演进中...";
+      playTimer = setInterval(() => {
+        step += 1;
+        if (step > 3) {
+          clearInterval(playTimer);
+          playTimer = null;
+          document.getElementById("play-btn").textContent = "▶ 重新演示演进";
+          return;
+        }
+        selectRound(step);
+      }, 1100);
+    }
+
+    function loadSnap(key) {
+      currentSnapKey = key;
+      const s = SNAPSHOTS[key];
+      document.getElementById("calc-sym-label").textContent = `标的: ${s.label}`;
+      document.getElementById("inp-ma120").checked = s.ma120Up;
+      document.getElementById("inp-z20").value = s.z20;
+      document.getElementById("inp-rsi").value = s.rsi;
+      document.getElementById("inp-drsi").value = s.drsi;
+      updateCalc();
+    }
+
+    function updateCalc() {
+      const s = SNAPSHOTS[currentSnapKey];
+      const z20 = parseFloat(document.getElementById("inp-z20").value);
+      const rsi = parseFloat(document.getElementById("inp-rsi").value);
+      const drsi = parseFloat(document.getElementById("inp-drsi").value);
+      const ma120Up = document.getElementById("inp-ma120").checked;
+
+      const pctB = 0.5 + z20 / 4;
+      const simPrice = s.ma20 + z20 * s.sigma;
+
+      document.getElementById("lbl-price-meta").textContent =
+        `模拟现价: ${s.unit}${simPrice.toFixed(s.price < 10 ? 3 : 2)} / MA20: ${s.unit}${s.ma20.toFixed(s.price < 10 ? 3 : 2)}`;
+      document.getElementById("val-z20").textContent = `${z20.toFixed(2)} (%B:${pctB.toFixed(2)})`;
+      document.getElementById("val-rsi").textContent = rsi.toFixed(0);
+      document.getElementById("val-drsi").textContent = `${drsi >= 0 ? '+' : ''}${drsi.toFixed(1)} (${drsi > 0 ? '已拐头↑' : '未拐头↓'})`;
+
+      const bullDipOk = ma120Up && z20 <= -1.1;
+      const bearPanicOk = z20 <= -2.0 && rsi <= 30;
+      const turnUpOk = drsi > 0;
+      const buyTriggered = (bullDipOk || bearPanicOk) && turnUpOk;
+      const sellTriggered = z20 >= 0.15;
+
+      const badge = document.getElementById("calc-signal-badge");
+      const reason = document.getElementById("calc-reason");
+
+      if (sellTriggered) {
+        badge.textContent = "🔴 触发均值恢复止盈 (100%落袋)";
+        badge.style.color = "var(--error)";
+        reason.textContent = `当前 Z20 = ${z20.toFixed(2)} 已回到 20 日均线上方 (>= +0.15)，低估修复完成，按『卖飞无所谓』原则干净止盈！`;
+      } else if (buyTriggered) {
+        badge.textContent = "🟢 触发 H3 左转右买入信号！";
+        badge.style.color = "var(--success)";
+        reason.textContent = bullDipOk
+          ? `满足【多头趋势浅回撤】(Close>MA120 且 Z20=${z20.toFixed(2)} <= -1.1) + 【左转右动量拐头】(ΔRSI_3 = +${drsi.toFixed(1)} > 0)，次日开盘建仓！`
+          : `满足【极端恐慌深超跌】(Z20=${z20.toFixed(2)} <= -2.0 且 RSI=${rsi} <= 30) + 【左转右动量拐头】，次日开盘博反抽！`;
+      } else if (!ma120Up && z20 <= -1.1 && !bearPanicOk) {
+        badge.textContent = "🛡️ 水下防飞刀硬风控否决";
+        badge.style.color = "var(--error)";
+        reason.textContent = `当前处于 MA120 下方且未达极端恐慌双门槛（需 Z20 <= -2.0 且 RSI <= 30，当前 Z20=${z20.toFixed(2)}, RSI=${rsi}），严禁水下浅超卖抄底！`;
+      } else if (bullDipOk || bearPanicOk) {
+        badge.textContent = "🟡 已进左侧低估池 · 等右拐扳机";
+        badge.style.color = "var(--warning)";
+        reason.textContent = `统计位置已够便宜 (Z20=${z20.toFixed(2)})，但 ΔRSI_3 = ${drsi.toFixed(1)} <= 0 尚未止跌拐头。不接飞刀，等 ΔRSI_3 转正或收阳反包再买！`;
+      } else {
+        badge.textContent = "⚪ 中性观察区 · 持币/持有不动";
+        badge.style.color = "var(--muted-foreground)";
+        reason.textContent = `当前 Z20 = ${z20.toFixed(2)} 未达买入阈值（多头需 <= -1.1，空头需 <= -2.0），耐心等待黄金三角跌出坑位。`;
+      }
+
+      const dec = s.price < 10 ? 3 : 2;
+      const targetMeanPrice = s.ma20 + 0.15 * s.sigma;
+      const targetTpPrice = simPrice * 1.045;
+      const disasterSlPrice = simPrice * 0.90;
+
+      document.getElementById("calc-exits").innerHTML = `
+        <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--card-border)]">
+          <div class="text-[var(--muted-foreground)]">① 均值恢复止盈 (Z20=+0.15)</div>
+          <div class="font-bold mt-0.5" style="color:var(--success)">${s.unit}${targetMeanPrice.toFixed(dec)}</div>
+        </div>
+        <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--card-border)]">
+          <div class="text-[var(--muted-foreground)]">② 固定波段止盈 (+4.5%)</div>
+          <div class="font-bold mt-0.5" style="color:var(--success)">${s.unit}${targetTpPrice.toFixed(dec)}</div>
+        </div>
+        <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--card-border)]">
+          <div class="text-[var(--muted-foreground)]">③ 黄金三角机会替换</div>
+          <div class="font-bold mt-0.5">Z20>-0.2且另标Z20<=-1.2</div>
+        </div>
+        <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--card-border)]">
+          <div class="text-[var(--muted-foreground)]">④ 防洗盘宽保护 / 时间退出</div>
+          <div class="font-bold mt-0.5" style="color:var(--warning)">${s.unit}${disasterSlPrice.toFixed(dec)} (-10%) / 14天</div>
+        </div>
+      `;
+    }
+
+    selectRound(3);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>黄金三角入场体感模拟器 & 零基础量化图解实验室</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #131b31;
+    --panel-alt: #192340;
+    --border: #27345b;
+    --text: #e8eefc;
+    --muted: #95a5c6;
+    --accent: #4ea8de;
+    --green: #22c55e;
+    --green-bg: rgba(34, 197, 94, 0.14);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245, 158, 11, 0.14);
+    --red: #ef4444;
+    --red-bg: rgba(239, 68, 68, 0.14);
+    --purple: #a855f7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 18px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .hero {
+    background: linear-gradient(135deg, #131d38 0%, #1b284d 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 6px 0;
+    font-size: 20px;
+    color: #fff;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(78, 168, 222, 0.15);
+    border: 1px solid rgba(78, 168, 222, 0.4);
+    color: #7dd3fc;
+    font-weight: 600;
+  }
+  .badge.green {
+    background: var(--green-bg);
+    border-color: rgba(34, 197, 94, 0.4);
+    color: #86efac;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.18s;
+  }
+  .tab-btn:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #091124;
+    border-color: var(--accent);
+  }
+  .tab-pane {
+    display: none;
+  }
+  .tab-pane.active {
+    display: block;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .card h2 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 14px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 820px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .concept-box {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .concept-box .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .concept-box h3 {
+    margin: 0 0 6px 0;
+    font-size: 14px;
+  }
+  .concept-box p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .slider-group {
+    margin-bottom: 12px;
+  }
+  .slider-group label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .preset-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .pill-btn {
+    background: var(--panel-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill-btn:hover, .pill-btn.active {
+    background: rgba(78, 168, 222, 0.22);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  canvas {
+    width: 100%;
+    background: #080d1a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: block;
+  }
+  .verdict-box {
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .verdict-box.green { background: var(--green-bg); border-color: rgba(34, 197, 94, 0.45); }
+  .verdict-box.amber { background: var(--amber-bg); border-color: rgba(245, 158, 11, 0.45); }
+  .verdict-box.red { background: var(--red-bg); border-color: rgba(239, 68, 68, 0.45); }
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .stat-cell {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  .stat-cell .k { font-size: 11px; color: var(--muted); }
+  .stat-cell .v { font-size: 15px; font-weight: 700; margin-top: 2px; }
+  .action-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .act-btn {
+    flex: 1;
+    min-width: 170px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s, opacity 0.15s;
+  }
+  .act-btn:hover { transform: translateY(-1px); }
+  .act-btn.buy { background: #16a34a; color: #fff; }
+  .act-btn.wait { background: #d97706; color: #fff; }
+  .act-btn.skip { background: #dc2626; color: #fff; }
+  .act-btn.step { background: var(--panel-alt); color: var(--text); border-color: var(--accent); flex: 0 0 auto; }
+  .gear-card {
+    background: var(--panel-alt);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .gear-card:hover { border-color: var(--accent); }
+  .gear-card.selected {
+    border-color: var(--green);
+    background: rgba(34, 197, 94, 0.09);
+  }
+  .gear-card h3 { margin: 0 0 6px 0; font-size: 15px; }
+  .copy-box {
+    background: #080d1a;
+    border: 1px dashed var(--accent);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .copy-btn {
+    background: var(--accent);
+    color: #081020;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div>
+      <h1>🎯 黄金三角「入场体感模拟器」& 零基础量化图解实验室</h1>
+      <p>底仓靠 <b>VOO + QQQM</b> 吃完整轮长牛（不怕踏空）；波段仓只赚 <b>“超跌右转 → +4.5% 或回 20日均线”</b> 的确定性鱼身段（不怕卖飞）</p>
+    </div>
+    <div class="badge-row">
+      <span class="badge green">已锁定出场：+4.5% 止盈 / Z20≥+0.15 落袋</span>
+      <span class="badge">当前任务：体验并选定你的「入场体感」</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-learn', this)">1️⃣ 零基础秒懂：4个量化路标（互动弹簧演示）</button>
+    <button class="tab-btn" onclick="switchTab('tab-game', this)">2️⃣ 真实K线盲测闯关：这5个时刻你买不买？</button>
+    <button class="tab-btn" onclick="switchTab('tab-gear', this)">3️⃣ 拍板你的入场档位：松 / 标准H3 / 紧</button>
+  </div>
+
+  <!-- TAB 1: 零基础图解 -->
+  <div id="tab-learn" class="tab-pane active">
+    <div class="card">
+      <h2>💡 先把复杂的量化词翻译成「大白话」：做波段其实只看这 4 样东西</h2>
+      <div class="grid-4">
+        <div class="concept-box">
+          <span class="tag" style="background:rgba(78,168,222,0.2);color:#7dd3fc;">路标 1：牛熊水位线</span>
+          <h3>MA120（半年平均成本线）</h3>
+          <p>过去 120 个交易日大家买进的平均价。<b>股价在它上面 = 水上顺风局</b>（跌下来是洗盘送钱）；<b>跌破它 = 水下暗流局</b>（随便抄底容易像 SNDK 一样连环套）。</p>
+        </div>
+        <div class="concept-box">
+          <span class="tag" style="background:rgba(168,85,247,0.2);color:#d8b4fe;">路标 2：橡皮筋拉力计</span>
+          <h3>Z20（20日偏离度弹簧）</h3>
+          <p>衡量股价离最近 20 天均线（MA20）被拉偏了多少。<b>Z20 = 0</b> 是均值；<b>Z20 ≤ -1.2</b> 是橡皮筋被往下拉紧（打折区）；<b>Z20 ≤ -2.0</b> 是罕见极端恐慌坑；弹回 <b>+0.15 或赚 +4.5%</b> 就松手收钱！</p>
+        </div>
+        <div class="concept-box">
+          <span class="tag" style="background:rgba(245,158,11,0.2);color:#fcd34d;">路标 3：恐慌温度计</span>
+          <h3>RSI14（14日强弱温度）</h3>
+          <p>0~100 的情绪表。<b>50</b> 是正常体温；<b>≤ 40</b> 说明大家开始割肉害怕；<b>≤ 30</b> 说明市场陷入极度恐慌抛售（哪怕在半年线下也往往会有报复性反弹）。</p>
+        </div>
+        <div class="concept-box">
+          <span class="tag" style="background:rgba(34,197,94,0.2);color:#86efac;">路标 4：左转右刹车灯</span>
+          <h3>ΔRSI_3 > 0 或当日收阳</h3>
+          <p><b>最关键的一步！</b>“便宜（左侧）”不代表马上买，下坡车没踩刹车前伸手会被撞飞。必须等 <b>今日 RSI 比 3 天前抬升（ΔRSI_3 > 0）或收出止跌阳线</b>，才叫“左转右”确认上车！</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>🛠️ 亲手拉动橡皮筋试试：看什么时候触发「黄金买点」</h2>
+        <div class="preset-pills">
+          <button class="pill-btn active" onclick="setSpringPreset('bull_dip')">场景A：牛市回头买点 (推荐)</button>
+          <button class="pill-btn" onclick="setSpringPreset('left_knife')">场景B：虽然便宜但还在急跌 (等刹车)</button>
+          <button class="pill-btn" onclick="setSpringPreset('bear_trap')">场景C：半年线下浅跌陷阱 (SNDK式飞刀)</button>
+          <button class="pill-btn" onclick="setSpringPreset('bear_panic')">场景D：极端恐慌黄金坑 (Z20≤-2.1)</button>
+          <button class="pill-btn" onclick="setSpringPreset('take_profit')">场景E：弹回均线/+4.5% (干脆止盈)</button>
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <span>1. 大势水位（相对 MA120 半年线）</span>
+            <span id="lbl-ma120" style="color:var(--green);">水上多头 (+4.0%)</span>
+          </label>
+          <input type="range" id="sl-ma120" min="-15" max="15" step="0.5" value="4" oninput="updateSpringLab()" />
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <span>2. 橡皮筋拉力 Z20（负得越多 = 短期跌得越狠）</span>
+            <span id="lbl-z20" style="color:var(--accent);">Z20 = -1.35</span>
+          </label>
+          <input type="range" id="sl-z20" min="-2.8" max="1.8" step="0.05" value="-1.35" oninput="updateSpringLab()" />
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <span>3. 恐慌温度计 RSI14（越低越超卖）</span>
+            <span id="lbl-rsi" style="color:var(--amber);">RSI = 38</span>
+          </label>
+          <input type="range" id="sl-rsi" min="18" max="78" step="1" value="38" oninput="updateSpringLab()" />
+        </div>
+
+        <div class="slider-group">
+          <label>
+            <span>4. 左转右刹车灯 ΔRSI_3（>0 代表止跌拐头向上）</span>
+            <span id="lbl-drsi" style="color:var(--green);">ΔRSI_3 = +3.5 (已踩刹车拐头)</span>
+          </label>
+          <input type="range" id="sl-drsi" min="-15" max="15" step="0.5" value="3.5" oninput="updateSpringLab()" />
+        </div>
+
+        <div id="spring-verdict" class="verdict-box green"></div>
+      </div>
+
+      <div class="card">
+        <h2>📈 实时可视化：橡皮筋位置 vs 半年线水位</h2>
+        <canvas id="springCanvas" width="500" height="330"></canvas>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px;">
+          💡 <b>你看图上的黄线（MA20 均线）和绿点（当前价格）</b>：波段交易的本质，就是等绿点在安全水位下被拉开（Z20 ≤ -1.1~-1.4）且出现<b>向上小箭头（右转）</b>时买入，等它弹回黄线或赚够 <b>+4.5%</b> 就卖出！
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: 真实K线盲测闯关 -->
+  <div id="tab-game" class="tab-pane">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <h2 style="margin:0;">🎮 真实历史 K 线盲测闯关（100% 源自你本地数据库的真实行情）</h2>
+        <div class="preset-pills" style="margin:0;" id="level-pills">
+          <button class="pill-btn active" onclick="loadLevel(0)">第1关：QQQM 牛市回调</button>
+          <button class="pill-btn" onclick="loadLevel(1)">第2关：IAU 黄金急跌右转</button>
+          <button class="pill-btn" onclick="loadLevel(2)">第3关：560530 摩根A500</button>
+          <button class="pill-btn" onclick="loadLevel(3)">第4关：QQQM 2022水下飞刀</button>
+          <button class="pill-btn" onclick="loadLevel(4)">第5关：IAU 最新实盘真题</button>
+        </div>
+      </div>
+
+      <div id="level-desc" style="font-size:13.5px;color:#cbd5e1;margin-bottom:8px;"></div>
+
+      <div class="stat-strip">
+        <div class="stat-cell">
+          <div class="k">当前决策日 / 收盘价</div>
+          <div class="v" id="st-price">--</div>
+        </div>
+        <div class="stat-cell">
+          <div class="k">半年线水位 (MA120)</div>
+          <div class="v" id="st-ma120">--</div>
+        </div>
+        <div class="stat-cell">
+          <div class="k">橡皮筋偏离度 (Z20)</div>
+          <div class="v" id="st-z20">--</div>
+        </div>
+        <div class="stat-cell">
+          <div class="k">左转右刹车信号 (ΔRSI_3)</div>
+          <div class="v" id="st-turn">--</div>
+        </div>
+      </div>
+
+      <canvas id="gameCanvas" width="1040" height="340"></canvas>
+
+      <div class="action-row">
+        <button class="act-btn step" onclick="stepOneBar()">⏭️ 多看 1 天 K 线（再观察一下）</button>
+        <button class="act-btn buy" onclick="makeDecision('buy')">🟢 现在买入！（目标 +4.5% 或回均线卖）</button>
+        <button class="act-btn wait" onclick="makeDecision('wait')">🟡 便宜但还在跌，等右转信号再买</button>
+        <button class="act-btn skip" onclick="makeDecision('skip')">🔴 放弃！这是水下飞刀/不划算</button>
+      </div>
+
+      <div id="game-feedback" class="verdict-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: 3档入场松紧度选择 -->
+  <div id="tab-gear" class="tab-pane">
+    <div class="card">
+      <h2>🎛️ 最后一步：出场已锁定「+4.5% 止盈 / 回均线落袋」，请选一个你最舒服的入场档位</h2>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">
+        因为你手里已经有 <b>VOO + QQQM</b> 长期底仓，永远不会错过大牛市，所以波段仓只需要选一个符合你平时看盘耐心的“扣扳机频率”：
+      </p>
+
+      <div class="grid-4" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:12px;">
+        <div class="gear-card" id="gear-loose" onclick="selectGear('loose')">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>档位 A：顺势常客派（偏灵敏）</h3>
+            <span class="badge">月均 ~1 次</span>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin:6px 0 10px 0;">
+            只要在 <b>MA120 半年线上方</b>，稍微回调到 <b>Z20 ≤ -1.0</b>（约跌 2.5%~3.5%）且收阳拐头就买，赚 +4.5% 或回 20日线就卖。
+          </p>
+          <div style="font-size:12.5px;line-height:1.7;">
+            • <b>2020-2026 黄金三角交易数</b>：138 笔（OOS 52 笔）<br/>
+            • <b>样本外扣费胜率</b>：<b>67.3%</b><br/>
+            • <b>适合体感</b>：喜欢经常有波段可做、不想等太久
+          </div>
+        </div>
+
+        <div class="gear-card selected" id="gear-h3" onclick="selectGear('h3')">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>档位 B：标准 H3 双栖派（🌟推荐）</h3>
+            <span class="badge green">1.5~2个月 1 次</span>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin:6px 0 10px 0;">
+            <b>水上顺势</b>买中等回调（<b>MA120上方 + Z20 ≤ -1.1</b>）；<b>水下逆势</b>只买罕见极端恐慌坑（<b>Z20 ≤ -2.0 & RSI ≤ 30</b>），且必须右转确认才出手。
+          </p>
+          <div style="font-size:12.5px;line-height:1.7;">
+            • <b>2020-2026 黄金三角交易数</b>：103 笔（OOS 40 笔 ✅）<br/>
+            • <b>样本外扣费胜率</b>：<b>75.0%</b>（组合净收益 +10.33%）<br/>
+            • <b>适合体感</b>：平衡胜率与出手次数，彻底杜绝 SNDK 式半山腰接刀
+          </div>
+        </div>
+
+        <div class="gear-card" id="gear-strict" onclick="selectGear('strict')">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>档位 C：深蹲狙击手（宁缺毋滥）</h3>
+            <span class="badge">季度 ~1 次</span>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin:6px 0 10px 0;">
+            小回调一律不动，平时只躺拿 VOO/QQQM 底仓；只有砸出 <b>Z20 ≤ -1.6 & RSI ≤ 36</b> 的深坑且右转收阳时，才重锤出击赚一波 +4.5%。
+          </p>
+          <div style="font-size:12.5px;line-height:1.7;">
+            • <b>2020-2026 黄金三角交易数</b>：54 笔（单笔安全垫极厚）<br/>
+            • <b>扣费胜率</b>：<b>77.8%</b><br/>
+            • <b>适合体感</b>：平时不想盯盘，只在市场大跌恐慌时捡便宜
+          </div>
+        </div>
+      </div>
+
+      <div class="copy-box">
+        <div>
+          <div style="font-size:12px;color:var(--muted);">已生成你的个人波段规则签名（点击右侧复制，直接发在对话框即可锁定配置）：</div>
+          <div id="gear-summary-text" style="font-size:14px;font-weight:700;color:#86efac;margin-top:3px;">
+            我确认采用【档位 B：标准 H3 双栖入场】+【+4.5% 止盈 / Z20≥+0.15 回均线卖出】，底仓保留 VOO+QQQM，禁用 2x/3x 杠杆 ETF。
+          </div>
+        </div>
+        <button class="copy-btn" onclick="copyGearSummary(this)">📋 复制我的拍板配置</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== TAB 切换 ====================
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+  if (tabId === 'tab-learn') updateSpringLab();
+  if (tabId === 'tab-game') renderGameCanvas();
+}
+
+// ==================== TAB 1: 弹簧实验室 ====================
+const SPRING_PRESETS = {
+  bull_dip:    { ma120: 4.5,  z20: -1.35, rsi: 38, drsi: 3.5 },
+  left_knife:  { ma120: 2.0,  z20: -1.75, rsi: 35, drsi: -8.5 },
+  bear_trap:   { ma120: -9.5, z20: -1.45, rsi: 39, drsi: 1.5 },
+  bear_panic:  { ma120: -7.0, z20: -2.25, rsi: 27, drsi: 4.0 },
+  take_profit: { ma120: 6.0,  z20: 0.45,  rsi: 58, drsi: 6.0 }
+};
+
+function setSpringPreset(key, btn) {
+  const p = SPRING_PRESETS[key];
+  document.getElementById('sl-ma120').value = p.ma120;
+  document.getElementById('sl-z20').value = p.z20;
+  document.getElementById('sl-rsi').value = p.rsi;
+  document.getElementById('sl-drsi').value = p.drsi;
+  document.querySelectorAll('#tab-learn .pill-btn').forEach(b => b.classList.remove('active'));
+  const activeBtn = btn || (typeof event !== 'undefined' ? event?.target : null);
+  if (activeBtn) activeBtn.classList.add('active');
+  updateSpringLab();
+}
+
+function updateSpringLab() {
+  const ma120Pct = parseFloat(document.getElementById('sl-ma120').value);
+  const z20 = parseFloat(document.getElementById('sl-z20').value);
+  const rsi = parseFloat(document.getElementById('sl-rsi').value);
+  const drsi = parseFloat(document.getElementById('sl-drsi').value);
+
+  const lblMa = document.getElementById('lbl-ma120');
+  lblMa.textContent = (ma120Pct >= 0 ? `水上多头 (+${ma120Pct}%)` : `水下空头 (${ma120Pct}%)`);
+  lblMa.style.color = ma120Pct >= 0 ? 'var(--green)' : 'var(--red)';
+
+  const lblZ = document.getElementById('lbl-z20');
+  lblZ.textContent = `Z20 = ${z20.toFixed(2)} (${z20 <= -2 ? '极端恐慌' : z20 <= -1.1 ? '打折超卖区' : z20 >= 0.15 ? '已回均线止盈区' : '中间观察区'})`;
+
+  document.getElementById('lbl-rsi').textContent = `RSI14 = ${rsi} (${rsi <= 30 ? '极度恐慌≤30' : rsi <= 42 ? '偏冷超卖' : '温和/偏热'})`;
+
+  const lblDrsi = document.getElementById('lbl-drsi');
+  lblDrsi.textContent = `ΔRSI_3 = ${drsi >= 0 ? '+' : ''}${drsi} (${drsi > 0 ? '✅ 已踩刹车右转' : '⚠️ 仍在左侧下坠'})`;
+  lblDrsi.style.color = drsi > 0 ? 'var(--green)' : 'var(--amber)';
+
+  const vBox = document.getElementById('spring-verdict');
+  const isBullDip = ma120Pct >= 0 && z20 <= -1.1 && rsi <= 44;
+  const isBearExtreme = ma120Pct < 0 && z20 <= -2.0 && rsi <= 30;
+  const isRightTurn = drsi > 0;
+
+  if (z20 >= 0.15) {
+    vBox.className = 'verdict-box green';
+    vBox.innerHTML = `🎯 <b>【触发卖出止盈】</b> 橡皮筋已弹回 20 日均线上方（Z20=${z20.toFixed(2)} ≥ +0.15）或达到 <b>+4.5% 止盈目标</b>！波段仓干脆利落落袋为安，后续如果继续大涨，由你的 <b>VOO + QQQM 底仓</b> 继续享受！`;
+  } else if ((isBullDip || isBearExtreme) && isRightTurn) {
+    vBox.className = 'verdict-box green';
+    const modeName = isBullDip ? '通道A：牛市水上顺势回踩' : '通道B：极端恐慌黄金坑';
+    vBox.innerHTML = `🟢 <b>【H3 黄金击球买点触发！（${modeName}）】</b><br/>橡皮筋已拉紧到 <b>Z20=${z20.toFixed(2)}</b>，且刹车灯亮起（<b>ΔRSI_3 = +${drsi} > 0 左转右确认</b>）。次日开盘买入，挂好 <b>+4.5% 止盈</b> 或回 MA20 均线卖出！`;
+  } else if (ma120Pct < 0 && z20 <= -1.1 && !isBearExtreme) {
+    vBox.className = 'verdict-box red';
+    vBox.innerHTML = `🔴 <b>【风控官一票否决：水下浅跌飞刀陷阱！】</b><br/>当前处于 <b>MA120 半年线下方 (${ma120Pct}%)</b> 的空头趋势，且未同时满足极端恐慌双门槛（Z20=${z20.toFixed(2)} 需 ≤ -2.0 且 RSI=${rsi} 需 ≤ 30）。RD-Agent 实证表明这种“水下非极值抄底”正是 2022 熊市和 SNDK 连续亏损的元凶！`;
+  } else if (z20 <= -1.1 && !isRightTurn) {
+    vBox.className = 'verdict-box amber';
+    vBox.innerHTML = `🟡 <b>【风控官拦截：便宜但别伸手！等右转刹车】</b><br/>虽然 Z20=${z20.toFixed(2)} 已进入合法超卖区，但 <b>ΔRSI_3 = ${drsi} ≤ 0</b> 说明还在左侧惯性下杀。<b>再忍 1~2 天，等它收阳或 ΔRSI_3 变正再买！</b>`;
+  } else {
+    vBox.className = 'verdict-box';
+    vBox.innerHTML = `⚪ <b>【中间观察区：安心躺拿 VOO + QQQM 底仓】</b><br/>当前 Z20=${z20.toFixed(2)} 既不在击球买点，也不在止盈卖点。波段仓保持空仓喝茶（美元放在货币基金吃利息），不手痒乱做 2x/3x 杠杆 ETF。`;
+  }
+
+  drawSpringCanvas(ma120Pct, z20, rsi, drsi);
+}
+
+function drawSpringCanvas(ma120Pct, z20, rsi, drsi) {
+  const canvas = document.getElementById('springCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const ma20Y = 145;
+  const stdPx = 48; // 1个Z20对应的像素高度
+  const priceY = ma20Y - z20 * stdPx;
+  const ma120Y = priceY + ma120Pct * 4.5;
+
+  // 绘制布林带背景区域 (-2 到 +2 Z20)
+  ctx.fillStyle = 'rgba(78, 168, 222, 0.06)';
+  ctx.fillRect(40, ma20Y - 2 * stdPx, W - 80, 4 * stdPx);
+
+  // 绘制 -1.1 打折线与 -2.0 极端恐慌线
+  const drawHLine = (y, color, dash, label) => {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash(dash);
+    ctx.beginPath();
+    ctx.moveTo(40, y);
+    ctx.lineTo(W - 30, y);
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.font = '11px sans-serif';
+    ctx.fillText(label, 46, y - 5);
+    ctx.restore();
+  };
+
+  drawHLine(ma20Y - 0.85 * stdPx, '#22c55e', [4, 4], '🎯 +4.5% 止盈目标区 / 上轨');
+  drawHLine(ma20Y, '#facc15', [], '🟡 MA20 (20日均线, Z20 = 0 均值回归线)');
+  drawHLine(ma20Y + 1.15 * stdPx, '#38bdf8', [5, 4], '🔵 Z20 = -1.15 (水上牛市回踩击球线)');
+  drawHLine(ma20Y + 2.0 * stdPx, '#a855f7', [3, 3], '🟣 Z20 = -2.00 (极端恐慌黄金坑线)');
+
+  // 绘制 MA120 半年线
+  const clampedMa120Y = Math.max(25, Math.min(H - 20, ma120Y));
+  drawHLine(clampedMa120Y, '#f97316', [8, 4], `🟠 MA120 半年线牛熊分水岭 (${ma120Pct >= 0 ? '当前股价在水上多头区' : '⚠️ 当前股价在水下空头区'})`);
+
+  // 绘制模拟历史轨迹曲线到当前点
+  const curX = 330;
+  ctx.save();
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  for (let x = 60; x <= curX; x += 6) {
+    const t = (x - 60) / (curX - 60);
+    const wave = Math.sin(t * Math.PI * 1.5) * (1 - t) * 28;
+    const y = ma20Y + (priceY - ma20Y) * Math.pow(t, 1.7) - wave;
+    if (x === 60) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // 绘制连接 MA20 与 当前价格的“橡皮筋弹簧”
+  ctx.save();
+  ctx.strokeStyle = z20 <= -1.1 ? '#38bdf8' : '#22c55e';
+  ctx.lineWidth = 2.5;
+  const coils = 10;
+  ctx.beginPath();
+  ctx.moveTo(curX, ma20Y);
+  for (let i = 1; i <= coils; i++) {
+    const y = ma20Y + ((priceY - ma20Y) * i) / coils;
+    const offset = (i % 2 === 0 ? -9 : 9);
+    ctx.lineTo(curX + (i === coils ? 0 : offset), y);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // 绘制当前价格圆点与右转箭头
+  ctx.save();
+  ctx.fillStyle = drsi > 0 ? '#22c55e' : '#ef4444';
+  ctx.beginPath();
+  ctx.arc(curX, priceY, 8, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 画出预期回弹虚线（如果触发买点）
+  if (drsi > 0 && z20 <= -1.0) {
+    ctx.strokeStyle = '#22c55e';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(curX, priceY);
+    ctx.quadraticCurveTo(curX + 55, priceY - 10, curX + 105, ma20Y - 10);
+    ctx.stroke();
+    ctx.fillStyle = '#86efac';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('↗ 右转回弹目标 (+4.5% / MA20)', curX + 14, priceY + 22);
+  } else if (drsi <= 0 && z20 <= -1.0) {
+    ctx.fillStyle = '#fcd34d';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('↓ 仍在左侧下坠，等拐头！', curX + 14, priceY + 6);
+  }
+  ctx.restore();
+}
+
+// ==================== TAB 2: 5大真实历史K线闯关 ====================
+const REAL_LEVELS = [
+  {
+    title: '第 1 关：QQQM.US（纳指100 ETF）2026年7月下旬 — 连续急跌后能不能买？',
+    sym: 'QQQM.US',
+    defaultT0: 8, // 2026-07-30
+    idealAction: 'buy',
+    contextTip: '背景：QQQM 处于 MA120（272.4）水上多头趋势。前几天从 298 急跌到 272（7月29日 Z20=-2.44 但还在左侧暴跌）。现在来到 7月30日收盘，收出一根止跌阳线（281.05），ΔRSI_3 翻正为 +4.5！你会怎么做？（你也可以点“多看1天”对比前一天7月29日和7月30日的区别）',
+    explainWin: '🎉 <b>漂亮！精准抓到“水上深蹲 + 左转右”买点！</b><br/>7月29日虽然跌到 272 更便宜，但那天 ΔRSI_3 = -6.9 还在左侧下杀；等到 <b>7月30日收阳拐头（ΔRSI_3 = +4.5）</b>次日开盘 284.69 买入，仅仅 <b>3 个交易日后（8月4日）</b> 就冲高到 298.44，轻松触发 <b>+4.5% 止盈线</b> 落袋为安！',
+    bars: [
+      {d:'07-13',o:295.18,h:295.53,l:292.06,c:292.75,ma20:296.96,ma120:269.06,z20:-0.98,rsi:47.8,drsi:-0.1},
+      {d:'07-14',o:296.24,h:297.08,l:293.80,c:296.00,ma20:296.95,ma120:269.45,z20:-0.22,rsi:50.8,drsi:-1.4},
+      {d:'07-15',o:297.75,h:297.91,l:292.14,c:295.25,ma20:296.43,ma120:269.80,z20:-0.31,rsi:50.1,drsi:-2.9},
+      {d:'07-16',o:292.86,h:293.49,l:289.00,c:290.37,ma20:295.95,ma120:270.10,z20:-1.41,rsi:45.6,drsi:-2.2},
+      {d:'07-17',o:284.47,h:288.84,l:282.47,c:286.01,ma20:295.41,ma120:270.35,z20:-2.09,rsi:42.0,drsi:-8.9},
+      {d:'07-23',o:285.71,h:287.37,l:282.90,c:284.68,ma20:293.38,ma120:271.34,z20:-1.92,rsi:41.8,drsi:-0.4},
+      {d:'07-28',o:278.15,h:279.41,l:274.70,c:277.85,ma20:291.22,ma120:271.97,z20:-2.06,rsi:36.3,drsi:-5.5},
+      {d:'07-29',o:277.74,h:279.71,l:271.94,c:272.22,ma20:289.70,ma120:272.16,z20:-2.44,rsi:32.3,drsi:-6.9},
+      {d:'07-30',o:277.53,h:281.79,l:276.93,c:281.05,ma20:288.84,ma120:272.47,z20:-1.10,rsi:43.0,drsi:4.5},
+      {d:'07-31',o:284.69,h:286.14,l:279.74,c:282.99,ma20:288.33,ma120:272.74,z20:-0.75,rsi:45.1,drsi:8.8},
+      {d:'08-03',o:283.13,h:288.56,l:282.10,c:287.97,ma20:287.87,ma120:273.04,z20:0.01,rsi:50.1,drsi:17.8},
+      {d:'08-04',o:291.29,h:298.44,l:291.05,c:297.72,ma20:288.16,ma120:273.43,z20:1.34,rsi:58.1,drsi:15.1},
+      {d:'08-05',o:298.69,h:299.63,l:294.87,c:295.04,ma20:288.29,ma120:273.79,z20:0.93,rsi:55.5,drsi:10.4}
+    ]
+  },
+  {
+    title: '第 2 关：IAU.US（美股黄金 ETF）2026年3月25日 — 黄金急跌洗盘后右转！',
+    sym: 'IAU.US',
+    defaultT0: 8, // 03-25
+    idealAction: 'buy',
+    contextTip: '背景：黄金 ETF 从 97.8 急跌洗盘至 82.7（Z20 一度达到 -3.09 极度超卖），3月25日跳空收涨至 85.27，重新站回 MA120（84.90）上方，且 ΔRSI_3 翻正为 +5.5！这时候买不买？',
+    explainWin: '🎉 <b>教科书级的黄金三角波段！4 个交易日触发 +4.5% 止盈，实盘净赚 +6.23%！</b><br/>3月19日~24日虽然跌得凶，但 ΔRSI_3 一直是负的（左侧急杀）；直到 <b>3月25日 ΔRSI_3 = +5.5 右转确认</b>，次日 83.69 买入，到 4月1日直接冲上 89.68，短短 4 天稳稳止盈落袋！',
+    bars: [
+      {d:'03-12',o:97.30,h:97.31,l:95.55,c:95.65,ma20:96.29,ma120:83.60,z20:-0.31,rsi:50.7,drsi:-3.5},
+      {d:'03-13',o:96.12,h:96.30,l:94.28,c:94.38,ma20:96.39,ma120:83.80,z20:-1.03,rsi:47.7,drsi:-8.6},
+      {d:'03-17',o:94.34,h:94.68,l:93.59,c:94.07,ma20:96.48,ma120:84.19,z20:-1.37,rsi:46.9,drsi:-3.8},
+      {d:'03-18',o:91.49,h:92.19,l:91.04,c:91.12,ma20:96.34,ma120:84.37,z20:-2.56,rsi:40.1,drsi:-7.6},
+      {d:'03-19',o:86.10,h:87.72,l:85.39,c:87.37,ma20:96.01,ma120:84.51,z20:-3.09,rsi:33.5,drsi:-14.1},
+      {d:'03-20',o:87.69,h:87.80,l:84.27,c:84.70,ma20:95.44,ma120:84.62,z20:-2.88,rsi:29.7,drsi:-17.2},
+      {d:'03-23',o:82.98,h:84.91,l:81.88,c:82.78,ma20:94.65,ma120:84.71,z20:-2.60,rsi:27.3,drsi:-12.8},
+      {d:'03-24',o:81.99,h:83.44,l:81.87,c:82.76,ma20:93.93,ma120:84.79,z20:-2.15,rsi:27.3,drsi:-6.2},
+      {d:'03-25',o:86.01,h:86.17,l:84.46,c:85.27,ma20:93.35,ma120:84.90,z20:-1.48,rsi:35.2,drsi:5.5},
+      {d:'03-26',o:83.69,h:84.29,l:82.03,c:82.09,ma20:92.56,ma120:84.98,z20:-1.78,rsi:30.7,drsi:3.3},
+      {d:'03-27',o:83.23,h:85.72,l:83.06,c:84.95,ma20:91.86,ma120:85.07,z20:-1.17,rsi:38.3,drsi:11.0},
+      {d:'03-31',o:86.07,h:88.20,l:85.98,c:88.16,ma20:90.70,ma120:85.27,z20:-0.45,rsi:46.1,drsi:15.5},
+      {d:'04-01',o:89.12,h:90.17,l:88.88,c:89.68,ma20:90.35,ma120:85.38,z20:-0.12,rsi:49.4,drsi:11.0}
+    ]
+  },
+  {
+    title: '第 3 关：560530.SH（摩根中证A500 ETF）2026年6月9日 — A股核心宽基回踩',
+    sym: '560530.SH',
+    defaultT0: 6, // 06-09
+    idealAction: 'buy',
+    contextTip: '背景：摩根 A500 ETF 稳稳站在 MA120（1.235）上方。6月8日急跌打穿下轨（Z20=-2.85），6月9日立刻收出锤子阳线（1.244 开 → 1.265 收，单日反弹 +2.01%），Z20=-1.41。这是不是你喜欢的 A500 波段买点？',
+    explainWin: '🎉 <b>完全正确！A股宽基 ETF 最舒服的打开方式就是“半年线上买急跌阳线，回到20日均线就走”！</b><br/>6月10日开盘 1.253 买入后，短短 4 个交易日（6月15日~16日）就重回 MA20 上方（1.295，Z20=+0.46），随后一路涨到 1.351（+7.8%）！',
+    bars: [
+      {d:'05-29',o:1.305,h:1.313,l:1.287,c:1.292,ma20:1.300,ma120:1.227,z20:-0.48,rsi:52.5,drsi:-10.3},
+      {d:'06-01',o:1.291,h:1.300,l:1.276,c:1.279,ma20:1.300,ma120:1.229,z20:-1.34,rsi:48.2,drsi:-9.6},
+      {d:'06-03',o:1.296,h:1.316,l:1.292,c:1.302,ma20:1.302,ma120:1.231,z20:0.01,rsi:55.3,drsi:2.8},
+      {d:'06-04',o:1.286,h:1.302,l:1.286,c:1.299,ma20:1.301,ma120:1.232,z20:-0.17,rsi:54.2,drsi:6.0},
+      {d:'06-05',o:1.288,h:1.301,l:1.268,c:1.275,ma20:1.300,ma120:1.233,z20:-1.59,rsi:46.3,drsi:-6.3},
+      {d:'06-08',o:1.267,h:1.267,l:1.231,c:1.240,ma20:1.296,ma120:1.234,z20:-2.85,rsi:37.7,drsi:-17.6},
+      {d:'06-09',o:1.244,h:1.267,l:1.239,c:1.265,ma20:1.293,ma120:1.235,z20:-1.41,rsi:45.5,drsi:2.1},
+      {d:'06-10',o:1.253,h:1.263,l:1.242,c:1.252,ma20:1.289,ma120:1.236,z20:-1.90,rsi:42.5,drsi:-3.8},
+      {d:'06-11',o:1.248,h:1.256,l:1.235,c:1.245,ma20:1.286,ma120:1.236,z20:-1.93,rsi:41.0,drsi:3.2},
+      {d:'06-12',o:1.256,h:1.271,l:1.256,c:1.262,ma20:1.284,ma120:1.237,z20:-1.03,rsi:46.1,drsi:0.6},
+      {d:'06-15',o:1.268,h:1.293,l:1.268,c:1.292,ma20:1.285,ma120:1.238,z20:0.34,rsi:53.8,drsi:11.3},
+      {d:'06-16',o:1.292,h:1.301,l:1.290,c:1.295,ma20:1.285,ma120:1.240,z20:0.46,rsi:54.5,drsi:13.5},
+      {d:'06-22',o:1.323,h:1.353,l:1.316,c:1.351,ma20:1.291,ma120:1.244,z20:2.21,rsi:65.9,drsi:11.4}
+    ]
+  },
+  {
+    title: '第 4 关：QQQM.US 2022年4月21日 — 看着跌了不少，能不能抄底？',
+    sym: 'QQQM.US (2022熊市)',
+    defaultT0: 6, // 04-21
+    idealAction: 'skip',
+    contextTip: '背景：2022年加息周期，QQQM 早已跌破 MA120 半年线（半年线在 147.0，现价 133.5，水下 -9.2%！）。此时 Z20 = -1.64 看着挺便宜，但 RSI=40.6（没到 ≤30 极端恐慌），且 ΔRSI_3 = -1.6 还在往下掉。你会抄底吗？',
+    explainWin: '🛡️ <b>太明智了！成功躲过 2022 熊市连环飞刀（以及 SNDK 式的深套陷阱）！</b><br/>你看揭晓后的真实 K 线：如果 4月21日凭感觉在 133.5 抄底，接下来两周一路阴跌到 118.8（再跌 -11%），连一次像样的反弹都没有！这就是 <b>MA120 牛熊分水岭门禁</b> 帮我们省下真金白银的地方。',
+    bars: [
+      {d:'04-06',o:142.13,h:142.45,l:140.04,c:141.05,ma20:140.28,ma120:148.11,z20:0.13,rsi:49.6,drsi:-7.6},
+      {d:'04-11',o:137.68,h:138.06,l:136.04,c:136.29,ma20:141.71,ma120:147.88,z20:-1.28,rsi:42.2,drsi:-7.4},
+      {d:'04-14',o:138.42,h:138.49,l:135.09,c:135.19,ma20:141.97,ma120:147.56,z20:-1.81,rsi:41.9,drsi:-0.3},
+      {d:'04-18',o:134.78,h:136.20,l:134.13,c:135.37,ma20:141.73,ma120:147.43,z20:-1.59,rsi:42.2,drsi:1.0},
+      {d:'04-19',o:135.03,h:138.52,l:134.69,c:138.30,ma20:141.65,ma120:147.32,z20:-0.83,rsi:47.8,drsi:1.3},
+      {d:'04-20',o:138.71,h:138.79,l:135.80,c:136.31,ma20:141.33,ma120:147.20,z20:-1.20,rsi:44.7,drsi:2.8},
+      {d:'04-21',o:137.97,h:138.92,l:133.11,c:133.54,ma20:140.98,ma120:147.04,z20:-1.64,rsi:40.6,drsi:-1.6},
+      {d:'04-22',o:133.49,h:134.02,l:129.80,c:129.99,ma20:140.30,ma120:146.84,z20:-2.03,rsi:36.1,drsi:-11.8},
+      {d:'04-26',o:130.84,h:130.84,l:126.59,c:126.72,ma20:138.76,ma120:146.42,z20:-2.05,rsi:33.8,drsi:-6.8},
+      {d:'04-29',o:129.26,h:130.64,l:124.89,c:125.22,ma20:135.92,ma120:145.66,z20:-1.77,rsi:35.8,drsi:2.0},
+      {d:'05-05',o:129.83,h:129.89,l:123.70,c:125.27,ma20:132.64,ma120:144.70,z20:-1.49,rsi:39.2,drsi:-0.1},
+      {d:'05-06',o:124.31,h:125.80,l:121.89,c:123.60,ma20:131.75,ma120:144.42,z20:-1.67,rsi:37.6,drsi:-2.1},
+      {d:'05-09',o:121.21,h:122.21,l:118.14,c:118.85,ma20:130.72,ma120:144.10,z20:-2.24,rsi:33.2,drsi:-13.6}
+    ]
+  },
+  {
+    title: '第 5 关：IAU.US（黄金 ETF）2026年11月13日 — 当前最新实盘真题！',
+    sym: 'IAU.US (最新收盘)',
+    defaultT0: 10, // 11-13
+    idealAction: 'wait',
+    contextTip: '背景：这就是当前最新一根日线（2026-11-13）！IAU 跌到 72.88，橡皮筋偏离度 Z20 = -1.70（看起来挺超卖），但处于 MA120（79.20）下方，且 ΔRSI_3 = -8.0（还在左侧快速下杀，未踩刹车）。明天开盘你买不买？',
+    explainWin: '🎯 <b>满分通关！你已经彻底掌握“左转右”的精髓了！</b><br/>现在的 IAU 就像第 1 关里 7月29日的 QQQM——虽然 Z20=-1.70 很便宜，但 <b>ΔRSI_3 = -8.0</b> 说明空头还在宣泄。正确的做法是把它放进<b>头号盯盘池</b>，等未来几天出现<b>ΔRSI_3 > 0 或明显放量止跌阳线</b>再扣扳机！',
+    bars: [
+      {d:'10-28',o:76.15,h:76.58,l:75.64,c:76.57,ma20:77.44,ma120:80.35,z20:-0.82,rsi:42.5,drsi:8.5},
+      {d:'10-29',o:75.63,h:75.85,l:75.25,c:75.57,ma20:77.30,ma120:80.24,z20:-1.55,rsi:38.5,drsi:2.8},
+      {d:'10-30',o:74.14,h:74.15,l:72.72,c:72.92,ma20:77.04,ma120:80.10,z20:-2.84,rsi:30.3,drsi:-10.9},
+      {d:'11-02',o:74.16,h:74.59,l:73.97,c:74.15,ma20:76.86,ma120:79.98,z20:-1.73,rsi:37.0,drsi:-5.5},
+      {d:'11-04',o:75.77,h:76.47,l:75.70,c:76.37,ma20:76.59,ma120:79.77,z20:-0.13,rsi:47.8,drsi:17.6},
+      {d:'11-05',o:77.43,h:77.71,l:76.58,c:77.00,ma20:76.56,ma120:79.70,z20:0.27,rsi:50.2,drsi:13.2},
+      {d:'11-09',o:77.54,h:77.93,l:77.03,c:77.78,ma20:76.41,ma120:79.56,z20:0.89,rsi:53.2,drsi:5.3},
+      {d:'11-10',o:76.15,h:76.24,l:75.42,c:75.74,ma20:76.28,ma120:79.48,z20:-0.36,rsi:45.9,drsi:-4.3},
+      {d:'11-11',o:75.74,h:75.74,l:74.83,c:74.87,ma20:76.17,ma120:79.40,z20:-0.86,rsi:43.2,drsi:-4.7},
+      {d:'11-12',o:73.34,h:73.35,l:72.37,c:72.79,ma20:75.89,ma120:79.30,z20:-1.96,rsi:37.5,drsi:-15.7},
+      {d:'11-13',o:73.06,h:73.27,l:72.67,c:72.88,ma20:75.61,ma120:79.20,z20:-1.70,rsi:37.9,drsi:-8.0}
+    ]
+  }
+];
+
+let curLevelIdx = 0;
+let curBarIdx = 8;
+let isRevealed = false;
+
+function loadLevel(idx) {
+  curLevelIdx = idx;
+  const lv = REAL_LEVELS[idx];
+  curBarIdx = lv.defaultT0;
+  isRevealed = false;
+  document.querySelectorAll('#level-pills .pill-btn').forEach((b, i) => {
+    b.classList.toggle('active', i === idx);
+  });
+  document.getElementById('game-feedback').style.display = 'none';
+  updateGameStats();
+  renderGameCanvas();
+}
+
+function stepOneBar() {
+  const lv = REAL_LEVELS[curLevelIdx];
+  if (curBarIdx < lv.bars.length - 1) {
+    curBarIdx += 1;
+  } else {
+    curBarIdx = Math.max(4, lv.defaultT0 - 2);
+  }
+  updateGameStats();
+  renderGameCanvas();
+}
+
+function updateGameStats() {
+  const lv = REAL_LEVELS[curLevelIdx];
+  const b = lv.bars[curBarIdx];
+  document.getElementById('level-desc').innerHTML = `<b>${lv.title}</b><br/>${lv.contextTip}`;
+  document.getElementById('st-price').textContent = `${b.d} | 收盘 ${b.c}`;
+  const above120 = b.c >= b.ma120;
+  const maEl = document.getElementById('st-ma120');
+  maEl.textContent = `${b.ma120} (${above120 ? '水上多头 ✅' : '水下空头 ⚠️'})`;
+  maEl.style.color = above120 ? 'var(--green)' : 'var(--red)';
+
+  const zEl = document.getElementById('st-z20');
+  zEl.textContent = `Z20 = ${b.z20} | RSI = ${b.rsi}`;
+  zEl.style.color = b.z20 <= -1.1 ? '#38bdf8' : 'var(--text)';
+
+  const tEl = document.getElementById('st-turn');
+  const turned = b.drsi > 0 || b.c > b.o;
+  tEl.textContent = `ΔRSI_3 = ${b.drsi > 0 ? '+' : ''}${b.drsi} (${b.drsi > 0 ? '已右转 ✅' : '左侧下坠 ⚠️'})`;
+  tEl.style.color = b.drsi > 0 ? 'var(--green)' : 'var(--amber)';
+}
+
+function makeDecision(choice) {
+  const lv = REAL_LEVELS[curLevelIdx];
+  isRevealed = true;
+  renderGameCanvas();
+  const fb = document.getElementById('game-feedback');
+  fb.style.display = 'block';
+  if (choice === lv.idealAction) {
+    fb.className = 'verdict-box green';
+    fb.innerHTML = lv.explainWin;
+  } else {
+    fb.className = 'verdict-box amber';
+    const mapName = { buy: '立即买入', wait: '等右转信号再买', skip: '放弃观望（防飞刀）' };
+    fb.innerHTML = `💡 <b>本关最佳答案是：【${mapName[lv.idealAction]}】</b><br/>${lv.explainWin}`;
+  }
+}
+
+function renderGameCanvas() {
+  const canvas = document.getElementById('gameCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const lv = REAL_LEVELS[curLevelIdx];
+  const bars = lv.bars;
+  const visibleEnd = isRevealed ? bars.length - 1 : curBarIdx;
+
+  // 计算价格极值
+  let minP = Infinity, maxP = -Infinity;
+  bars.forEach(b => {
+    minP = Math.min(minP, b.l, b.ma20, b.ma120 * 0.99);
+    maxP = Math.max(maxP, b.h, b.ma20, b.ma120 * 1.01);
+  });
+  const pad = (maxP - minP) * 0.12 || 1;
+  minP -= pad; maxP += pad;
+
+  const toY = p => H - 35 - ((p - minP) / (maxP - minP)) * (H - 65);
+  const stepX = (W - 90) / Math.max(12, bars.length);
+  const toX = i => 55 + i * stepX;
+
+  // 绘制网格与价格轴
+  ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+  ctx.fillStyle = '#95a5c6';
+  ctx.font = '11px sans-serif';
+  for (let g = 0; g <= 4; g++) {
+    const p = minP + ((maxP - minP) * g) / 4;
+    const y = toY(p);
+    ctx.beginPath(); ctx.moveTo(45, y); ctx.lineTo(W - 20, y); ctx.stroke();
+    ctx.fillText(p.toFixed(2), 6, y + 4);
+  }
+
+  // 绘制未知区域幕布
+  if (!isRevealed && curBarIdx < bars.length - 1) {
+    const curtainX = toX(curBarIdx) + stepX * 0.45;
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    ctx.fillRect(curtainX, 15, W - curtainX - 15, H - 45);
+    ctx.strokeStyle = '#4ea8de';
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath(); ctx.moveTo(curtainX, 15); ctx.lineTo(curtainX, H - 30); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('❓ 未来真实行情待揭晓（点击下方按钮做决定）', curtainX + 20, H / 2);
+  }
+
+  // 绘制 MA20 与 MA120 均线
+  const drawLine = (key, color, label) => {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i = 0; i <= visibleEnd; i++) {
+      const x = toX(i), y = toY(bars[i][key]);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.font = 'bold 11px sans-serif';
+    ctx.fillText(label, toX(visibleEnd) - 50, toY(bars[visibleEnd][key]) - 8);
+    ctx.restore();
+  };
+  drawLine('ma20', '#facc15', 'MA20 均线');
+  drawLine('ma120', '#f97316', 'MA120 半年线');
+
+  // 如果揭晓且是买入关，画出 +4.5% 止盈线
+  if (isRevealed && lv.idealAction === 'buy') {
+    const entryP = bars[Math.min(bars.length - 1, lv.defaultT0 + 1)].o;
+    const tpP = entryP * 1.045;
+    const tpY = toY(tpP);
+    if (tpY > 15 && tpY < H - 30) {
+      ctx.save();
+      ctx.strokeStyle = '#22c55e';
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(toX(lv.defaultT0), tpY); ctx.lineTo(W - 25, tpY); ctx.stroke();
+      ctx.fillStyle = '#86efac';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(`🎯 +4.5% 止盈线 (${tpP.toFixed(2)})`, toX(lv.defaultT0) + 8, tpY - 6);
+      ctx.restore();
+    }
+  }
+
+  // 绘制 K 线蜡烛
+  for (let i = 0; i <= visibleEnd; i++) {
+    const b = bars[i];
+    const x = toX(i);
+    const isUp = b.c >= b.o;
+    const color = isUp ? '#22c55e' : '#ef4444';
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 1.5;
+
+    // 上下影线
+    ctx.beginPath();
+    ctx.moveTo(x, toY(b.h));
+    ctx.lineTo(x, toY(b.l));
+    ctx.stroke();
+
+    // 实体
+    const yOpen = toY(b.o), yClose = toY(b.c);
+    const top = Math.min(yOpen, yClose);
+    const height = Math.max(3, Math.abs(yClose - yOpen));
+    ctx.fillRect(x - 6, top, 12, height);
+
+    // 决策日高亮标记
+    if (i === curBarIdx) {
+      ctx.save();
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x - 10, top - 6, 20, height + 12);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('👇 决策日', x - 22, top - 12);
+      ctx.restore();
+    }
+
+    // 日期标签
+    ctx.fillStyle = '#95a5c6';
+    ctx.font = '10px sans-serif';
+    ctx.fillText(b.d, x - 14, H - 12);
+  }
+}
+
+// ==================== TAB 3: 3档入场松紧度选择 ====================
+const GEAR_TEXTS = {
+  loose: '我确认采用【档位 A：顺势常客派（MA120上方 + Z20≤-1.0 + 右转）】+【+4.5% 止盈 / Z20≥+0.15 落袋】，底仓保留 VOO+QQQM，禁用 2x/3x 杠杆 ETF。',
+  h3: '我确认采用【档位 B：标准 H3 双栖入场（MA120上方Z20≤-1.1 或 极端恐慌Z20≤-2.0 + 右转）】+【+4.5% 止盈 / Z20≥+0.15 落袋】，底仓保留 VOO+QQQM，禁用 2x/3x 杠杆 ETF。',
+  strict: '我确认采用【档位 C：深蹲狙击手（只买 Z20≤-1.6 & RSI≤36 深坑 + 右转）】+【+4.5% 止盈 / Z20≥+0.15 落袋】，底仓保留 VOO+QQQM，禁用 2x/3x 杠杆 ETF。'
+};
+
+function selectGear(gearKey) {
+  document.querySelectorAll('.gear-card').forEach(el => el.classList.remove('selected'));
+  document.getElementById('gear-' + gearKey).classList.add('selected');
+  document.getElementById('gear-summary-text').textContent = GEAR_TEXTS[gearKey];
+}
+
+function copyGearSummary(btn) {
+  const txt = document.getElementById('gear-summary-text').textContent.trim();
+  navigator.clipboard.writeText(txt).then(() => {
+    const old = btn.textContent;
+    btn.textContent = '✅ 已复制！直接粘贴发我即可';
+    setTimeout(() => { btn.textContent = old; }, 2200);
+  });
+}
+
+// 初始化渲染
+updateSpringLab();
+loadLevel(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,1787 @@
+{
+  "version": 2,
+  "strategies": {
+    "AW_US_TREND": {
+      "entries": [
+        {
+          "segment": 1,
+          "segmentReason": "initial",
+          "date": "2026-11-27",
+          "observedAt": "2026-12-02T11:01:33.431Z",
+          "sourceAsOf": "2026-12-02T11:01:29.744Z",
+          "gapDate": null,
+          "modelHash": "c96b816362bc926302fd8b091afb9c2124e686d0fed2ef8491917aab0dc5f0e1",
+          "implementationHash": "75db212e50e36a7c832740a9d815407d4f0c576392e30ce6e960a035a378f752",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-11-27",
+            "currency": "USD",
+            "nav": 3.2573686755272258,
+            "benchmarkNav": 6.9916482672554485,
+            "shares": {
+              "SPY.US": 0,
+              "QQQ.US": 0,
+              "GLD.US": 0,
+              "TLT.US": 0
+            },
+            "cash": 3.2573686755272258,
+            "cashByCurrency": {
+              "USD": 3.2573686755272258
+            },
+            "settledCash": {
+              "USD": 3.2573686755272258
+            },
+            "receivables": [],
+            "closes": {
+              "SPY.US": 728.32,
+              "QQQ.US": 650.99,
+              "GLD.US": 334.4,
+              "TLT.US": 81.27
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-11-27T14:30:00.000Z",
+            "sessionCloseAt": "2026-11-27T18:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "SPY.US": 0,
+                "QQQ.US": 0,
+                "GLD.US": 0,
+                "TLT.US": 0
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": null,
+          "hash": "52c0a0b52b286db7afce81bc1625ae3bd342894c457a3010dd884e3bd606db6a"
+        },
+        {
+          "segment": 2,
+          "segmentReason": "version_changed",
+          "date": "2026-12-04",
+          "observedAt": "2026-12-07T12:13:56.388Z",
+          "sourceAsOf": "2026-12-07T12:13:55.595Z",
+          "gapDate": null,
+          "modelHash": "1a808ba3909b371ff471fb019f21d337177774ce15e6e799755a41826feef306",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-04",
+            "currency": "USD",
+            "nav": 3.3673949357361055,
+            "benchmarkNav": 6.989344340981089,
+            "shares": {
+              "SPY.US": 0,
+              "QQQ.US": 0,
+              "GLD.US": 0,
+              "TLT.US": 0
+            },
+            "cash": 3.3673949357361055,
+            "cashByCurrency": {
+              "USD": 3.3673949357361055
+            },
+            "settledCash": {
+              "USD": 3.3673949357361055
+            },
+            "receivables": [],
+            "closes": {
+              "SPY.US": 728.08,
+              "QQQ.US": 654.41,
+              "GLD.US": 346.91,
+              "TLT.US": 80.51
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-04T14:30:00.000Z",
+            "sessionCloseAt": "2026-12-04T21:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "SPY.US": 0,
+                "QQQ.US": 0,
+                "GLD.US": 0,
+                "TLT.US": 0
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "52c0a0b52b286db7afce81bc1625ae3bd342894c457a3010dd884e3bd606db6a",
+          "hash": "8f15224a1df118728b02488ca98b6dfea96fc9b3cd45eb006f3f3c94d1b2b542"
+        },
+        {
+          "segment": 3,
+          "segmentReason": "history_revised",
+          "date": "2026-12-04",
+          "observedAt": "2026-12-07T17:35:11.909Z",
+          "sourceAsOf": "2026-12-07T17:35:11.190Z",
+          "gapDate": null,
+          "modelHash": "1a808ba3909b371ff471fb019f21d337177774ce15e6e799755a41826feef306",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-04",
+            "currency": "USD",
+            "nav": 3.362781956221822,
+            "benchmarkNav": 6.989344340981089,
+            "shares": {
+              "SPY.US": 0,
+              "QQQ.US": 0,
+              "GLD.US": 0,
+              "TLT.US": 0
+            },
+            "cash": 3.362781956221822,
+            "cashByCurrency": {
+              "USD": 3.362781956221822
+            },
+            "settledCash": {
+              "USD": 3.362781956221822
+            },
+            "receivables": [],
+            "closes": {
+              "SPY.US": 728.08,
+              "QQQ.US": 654.41,
+              "GLD.US": 346.91,
+              "TLT.US": 80.51
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-04T14:30:00.000Z",
+            "sessionCloseAt": "2026-12-04T21:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "SPY.US": 0,
+                "QQQ.US": 0,
+                "GLD.US": 0,
+                "TLT.US": 0
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "8f15224a1df118728b02488ca98b6dfea96fc9b3cd45eb006f3f3c94d1b2b542",
+          "hash": "87c6a94123b963006fcf28659e3690d8a961c32d346822def7fd0710ab7f4ceb"
+        },
+        {
+          "segment": 4,
+          "segmentReason": "history_revised",
+          "date": "2026-12-07",
+          "observedAt": "2026-12-08T10:19:23.306Z",
+          "sourceAsOf": "2026-12-08T10:19:22.563Z",
+          "gapDate": null,
+          "modelHash": "1a808ba3909b371ff471fb019f21d337177774ce15e6e799755a41826feef306",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-07",
+            "currency": "USD",
+            "nav": 3.365922675793346,
+            "benchmarkNav": 6.922722472880867,
+            "shares": {
+              "SPY.US": 0,
+              "QQQ.US": 0,
+              "GLD.US": 0,
+              "TLT.US": 0
+            },
+            "cash": 3.365922675793346,
+            "cashByCurrency": {
+              "USD": 3.365922675793346
+            },
+            "settledCash": {
+              "USD": 3.365922675793346
+            },
+            "receivables": [],
+            "closes": {
+              "SPY.US": 721.14,
+              "QQQ.US": 644.16,
+              "GLD.US": 346.38,
+              "TLT.US": 80.63
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-07T14:30:00.000Z",
+            "sessionCloseAt": "2026-12-07T21:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "SPY.US": 0,
+                "QQQ.US": 0,
+                "GLD.US": 0,
+                "TLT.US": 0
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "87c6a94123b963006fcf28659e3690d8a961c32d346822def7fd0710ab7f4ceb",
+          "hash": "64fd82bf808c09638f2d76b9a1f680f634dacadf87977c8ee298060ddf466eea"
+        },
+        {
+          "segment": 4,
+          "segmentReason": null,
+          "date": "2026-12-08",
+          "observedAt": "2026-12-09T04:36:07.829Z",
+          "sourceAsOf": "2026-12-09T04:36:07.037Z",
+          "gapDate": null,
+          "modelHash": "1a808ba3909b371ff471fb019f21d337177774ce15e6e799755a41826feef306",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-08",
+            "currency": "USD",
+            "nav": 3.3665087988439177,
+            "benchmarkNav": 6.95363348372852,
+            "shares": {
+              "SPY.US": 0,
+              "QQQ.US": 0,
+              "GLD.US": 0,
+              "TLT.US": 0
+            },
+            "cash": 3.3665087988439177,
+            "cashByCurrency": {
+              "USD": 3.3665087988439177
+            },
+            "settledCash": {
+              "USD": 3.3665087988439177
+            },
+            "receivables": [],
+            "closes": {
+              "SPY.US": 724.36,
+              "QQQ.US": 649.73,
+              "GLD.US": 344.61,
+              "TLT.US": 80.38
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-08T14:30:00.000Z",
+            "sessionCloseAt": "2026-12-08T21:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "SPY.US": 0,
+                "QQQ.US": 0,
+                "GLD.US": 0,
+                "TLT.US": 0
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100.01741344371298,
+          "oosNav": 100.01741344371298,
+          "bhNav": 100.44651523975926,
+          "regime": null,
+          "previousHash": "64fd82bf808c09638f2d76b9a1f680f634dacadf87977c8ee298060ddf466eea",
+          "hash": "0f4809a517eb6b88be2387ea3d024b174a86d247d86a0d29d3fe9518eb6efd41"
+        },
+        {
+          "segment": 5,
+          "segmentReason": "missed_sessions",
+          "date": "2026-12-11",
+          "observedAt": "2026-12-12T13:28:54.907Z",
+          "sourceAsOf": "2026-12-12T13:28:54.179Z",
+          "gapDate": null,
+          "modelHash": "1a808ba3909b371ff471fb019f21d337177774ce15e6e799755a41826feef306",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-11",
+            "currency": "USD",
+            "nav": 3.3682677804519723,
+            "benchmarkNav": 6.7705673418450605,
+            "shares": {
+              "SPY.US": 0,
+              "QQQ.US": 0,
+              "GLD.US": 0,
+              "TLT.US": 0
+            },
+            "cash": 3.3682677804519723,
+            "cashByCurrency": {
+              "USD": 3.3682677804519723
+            },
+            "settledCash": {
+              "USD": 3.3682677804519723
+            },
+            "receivables": [],
+            "closes": {
+              "SPY.US": 705.29,
+              "QQQ.US": 640.57,
+              "GLD.US": 340.79,
+              "TLT.US": 81.78
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-11T14:30:00.000Z",
+            "sessionCloseAt": "2026-12-11T21:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "SPY.US": 0,
+                "QQQ.US": 0,
+                "GLD.US": 0,
+                "TLT.US": 0
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "0f4809a517eb6b88be2387ea3d024b174a86d247d86a0d29d3fe9518eb6efd41",
+          "hash": "7cc5c546581cbc9e23ce2fe1f5efb2346f0e33cf53c096ec5127ce42d9ea5850"
+        }
+      ]
+    },
+    "MOM_US_12_1": {
+      "entries": [
+        {
+          "segment": 1,
+          "segmentReason": "initial",
+          "date": "2026-11-27",
+          "observedAt": "2026-12-02T11:01:33.431Z",
+          "sourceAsOf": "2026-12-02T11:01:29.744Z",
+          "gapDate": null,
+          "modelHash": "e70bb63c70ea2fa55cb6bdc763198632fc1828cf6f224f99f8a8165bd97c2184",
+          "implementationHash": "75db212e50e36a7c832740a9d815407d4f0c576392e30ce6e960a035a378f752",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-11-27",
+            "currency": "USD",
+            "nav": 5.543880077945527,
+            "benchmarkNav": 6.786433097279166,
+            "shares": {
+              "SPY.US": 0.004653134277742083,
+              "QQQ.US": 0.003244289820110146,
+              "GLD.US": 0,
+              "IEF.US": 0,
+              "TLT.US": 0
+            },
+            "cash": 0.04290909078690873,
+            "cashByCurrency": {
+              "USD": 0.04290909078690873
+            },
+            "settledCash": {
+              "USD": 0.04290909078690873
+            },
+            "receivables": [],
+            "closes": {
+              "SPY.US": 728.32,
+              "QQQ.US": 650.99,
+              "GLD.US": 334.4,
+              "IEF.US": 91.66,
+              "TLT.US": 81.27
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-11-27T14:30:00.000Z",
+            "sessionCloseAt": "2026-11-27T18:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "SPY.US": 0.6155100030676377,
+                "QQQ.US": 0.38448999693236235,
+                "GLD.US": 0,
+                "IEF.US": 0,
+                "TLT.US": 0
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": null,
+          "hash": "f3b518622bf2d21fb060cabe9b7033ead341b49b8b448744dbe4e99c032d5d00"
+        },
+        {
+          "segment": 2,
+          "segmentReason": "version_changed",
+          "date": "2026-12-04",
+          "observedAt": "2026-12-07T12:13:56.388Z",
+          "sourceAsOf": "2026-12-07T12:13:55.595Z",
+          "gapDate": null,
+          "modelHash": "7bc96d7dedc68fa01c0122a745e138a0fd8768317d08688b071c9f3cdc35c57e",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-04",
+            "currency": "USD",
+            "nav": 5.2505999169306765,
+            "benchmarkNav": 6.784196794632875,
+            "shares": {
+              "SPY.US": 0.004399300569899996,
+              "QQQ.US": 0.0030668170133163405,
+              "GLD.US": 0,
+              "IEF.US": 0,
+              "TLT.US": 0
+            },
+            "cash": 0.04060143631354095,
+            "cashByCurrency": {
+              "USD": 0.04060143631354095
+            },
+            "settledCash": {
+              "USD": 0.04060143631354095
+            },
+            "receivables": [],
+            "closes": {
+              "SPY.US": 728.08,
+              "QQQ.US": 654.41,
+              "GLD.US": 346.91,
+              "IEF.US": 90.88,
+              "TLT.US": 80.51
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-04T14:30:00.000Z",
+            "sessionCloseAt": "2026-12-04T21:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "SPY.US": 0.6155480541533904,
+                "QQQ.US": 0.3844519458466096,
+                "GLD.US": 0,
+                "IEF.US": 0,
+                "TLT.US": 0
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "f3b518622bf2d21fb060cabe9b7033ead341b49b8b448744dbe4e99c032d5d00",
+          "hash": "0ec0b0b458d494634cb91dab112deac01e12aabd40cf847bbb5fe67c8f0e8df8"
+        },
+        {
+          "segment": 3,
+          "segmentReason": "history_revised",
+          "date": "2026-12-04",
+          "observedAt": "2026-12-07T17:35:11.909Z",
+          "sourceAsOf": "2026-12-07T17:35:11.190Z",
+          "gapDate": null,
+          "modelHash": "7bc96d7dedc68fa01c0122a745e138a0fd8768317d08688b071c9f3cdc35c57e",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-04",
+            "currency": "USD",
+            "nav": 5.05154997242857,
+            "benchmarkNav": 6.784196794632875,
+            "shares": {
+              "SPY.US": 0.004232331265009126,
+              "QQQ.US": 0.002950420259604064,
+              "GLD.US": 8.673617379884035e-19,
+              "IEF.US": 0,
+              "TLT.US": 0
+            },
+            "cash": 0.039289702913229634,
+            "cashByCurrency": {
+              "USD": 0.039289702913229634
+            },
+            "settledCash": {
+              "USD": 0.039289702913229634
+            },
+            "receivables": [],
+            "closes": {
+              "SPY.US": 728.08,
+              "QQQ.US": 654.41,
+              "GLD.US": 346.91,
+              "IEF.US": 90.88,
+              "TLT.US": 80.51
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-04T14:30:00.000Z",
+            "sessionCloseAt": "2026-12-04T21:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "SPY.US": 0.6155480541533904,
+                "QQQ.US": 0.3844519458466096,
+                "GLD.US": 0,
+                "IEF.US": 0,
+                "TLT.US": 0
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "0ec0b0b458d494634cb91dab112deac01e12aabd40cf847bbb5fe67c8f0e8df8",
+          "hash": "94af7b0e6e6bfd73ccafd3a25a883ae54fdeca05011aac5c0ff8721f78e7663a"
+        },
+        {
+          "segment": 4,
+          "segmentReason": "history_revised",
+          "date": "2026-12-07",
+          "observedAt": "2026-12-08T10:19:23.306Z",
+          "sourceAsOf": "2026-12-08T10:19:22.563Z",
+          "gapDate": null,
+          "modelHash": "7bc96d7dedc68fa01c0122a745e138a0fd8768317d08688b071c9f3cdc35c57e",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-07",
+            "currency": "USD",
+            "nav": 5.1717398918298745,
+            "benchmarkNav": 6.719530376444279,
+            "shares": {
+              "SPY.US": 0.004384970630948017,
+              "QQQ.US": 0.003056827402495383,
+              "GLD.US": 0,
+              "IEF.US": 0,
+              "TLT.US": 0
+            },
+            "cash": 0.04047623143659516,
+            "cashByCurrency": {
+              "USD": 0.04047623143659516
+            },
+            "settledCash": {
+              "USD": 0.04047623143659516
+            },
+            "receivables": [],
+            "closes": {
+              "SPY.US": 721.14,
+              "QQQ.US": 644.16,
+              "GLD.US": 346.38,
+              "IEF.US": 90.97,
+              "TLT.US": 80.63
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-07T14:30:00.000Z",
+            "sessionCloseAt": "2026-12-07T21:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "SPY.US": 0.6155480541533904,
+                "QQQ.US": 0.3844519458466096,
+                "GLD.US": 0,
+                "IEF.US": 0,
+                "TLT.US": 0
+              },
+              "pending": [],
+              "nextScheduled": true,
+              "nextTarget": {
+                "SPY.US": 0.5,
+                "QQQ.US": 0,
+                "GLD.US": 0,
+                "IEF.US": 0,
+                "TLT.US": 0
+              }
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "94af7b0e6e6bfd73ccafd3a25a883ae54fdeca05011aac5c0ff8721f78e7663a",
+          "hash": "36f47319a89414e4fd47e33d36fd824ea268b8dd4a3a9e678a245ee009b3dbbc"
+        },
+        {
+          "segment": 4,
+          "segmentReason": null,
+          "date": "2026-12-08",
+          "observedAt": "2026-12-09T04:36:07.829Z",
+          "sourceAsOf": "2026-12-09T04:36:07.037Z",
+          "gapDate": null,
+          "modelHash": "7bc96d7dedc68fa01c0122a745e138a0fd8768317d08688b071c9f3cdc35c57e",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-08",
+            "currency": "USD",
+            "nav": 5.189135382651735,
+            "benchmarkNav": 6.749534103615357,
+            "shares": {
+              "SPY.US": 0.003577627623608277,
+              "QQQ.US": 0,
+              "GLD.US": 0,
+              "IEF.US": 0,
+              "TLT.US": 0
+            },
+            "cash": 2.597645037214843,
+            "cashByCurrency": {
+              "USD": 2.597645037214843
+            },
+            "settledCash": {
+              "USD": 2.597645037214843
+            },
+            "receivables": [],
+            "closes": {
+              "SPY.US": 724.36,
+              "QQQ.US": 649.73,
+              "GLD.US": 344.61,
+              "IEF.US": 90.87,
+              "TLT.US": 80.38
+            },
+            "fx": null,
+            "trades": [
+              {
+                "symbol": "SPY.US",
+                "side": "sell",
+                "shares": 0.0008073430073397401,
+                "price": 722.79,
+                "fee": 0.0004084776165925635,
+                "fxRate": 1,
+                "currency": "USD"
+              },
+              {
+                "symbol": "QQQ.US",
+                "side": "sell",
+                "shares": 0.003056827402495383,
+                "price": 646.23,
+                "fee": 0.001382789500620214,
+                "fxRate": 1,
+                "currency": "USD"
+              }
+            ],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-08T14:30:00.000Z",
+            "sessionCloseAt": "2026-12-08T21:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "SPY.US": 0.5,
+                "QQQ.US": 0,
+                "GLD.US": 0,
+                "IEF.US": 0,
+                "TLT.US": 0
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100.33635664564919,
+          "oosNav": 100.33635664564919,
+          "bhNav": 100.44651523975926,
+          "regime": null,
+          "previousHash": "36f47319a89414e4fd47e33d36fd824ea268b8dd4a3a9e678a245ee009b3dbbc",
+          "hash": "b5a3f0c0775cf6f9fbf2a14592be92fffa9ec8e1bb7ab7c2734bb267717b7973"
+        },
+        {
+          "segment": 5,
+          "segmentReason": "missed_sessions",
+          "date": "2026-12-11",
+          "observedAt": "2026-12-12T13:28:54.907Z",
+          "sourceAsOf": "2026-12-12T13:28:54.179Z",
+          "gapDate": null,
+          "modelHash": "7bc96d7dedc68fa01c0122a745e138a0fd8768317d08688b071c9f3cdc35c57e",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-11",
+            "currency": "USD",
+            "nav": 5.122267278556126,
+            "benchmarkNav": 6.571841222512114,
+            "shares": {
+              "SPY.US": 0.003577627623608277,
+              "QQQ.US": 0,
+              "GLD.US": 0,
+              "IEF.US": 0,
+              "TLT.US": 0
+            },
+            "cash": 2.599002291901444,
+            "cashByCurrency": {
+              "USD": 2.599002291901444
+            },
+            "settledCash": {
+              "USD": 2.599002291901444
+            },
+            "receivables": [],
+            "closes": {
+              "SPY.US": 705.29,
+              "QQQ.US": 640.57,
+              "GLD.US": 340.79,
+              "IEF.US": 91.73,
+              "TLT.US": 81.78
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-11T14:30:00.000Z",
+            "sessionCloseAt": "2026-12-11T21:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "SPY.US": 0.5,
+                "QQQ.US": 0,
+                "GLD.US": 0,
+                "IEF.US": 0,
+                "TLT.US": 0
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "b5a3f0c0775cf6f9fbf2a14592be92fffa9ec8e1bb7ab7c2734bb267717b7973",
+          "hash": "074316c040eaafae6d2dcfd26592875f0eb9469f10ddbf70b1cba9433197e921"
+        }
+      ]
+    },
+    "AW_CN_TREND": {
+      "entries": [
+        {
+          "segment": 1,
+          "segmentReason": "initial",
+          "date": "2026-11-30",
+          "observedAt": "2026-12-02T11:01:33.431Z",
+          "sourceAsOf": "2026-12-02T11:01:29.744Z",
+          "gapDate": null,
+          "modelHash": "4528a95ee0a8d63a7906683dbc6b083b4bd685f26aa57622eebe306bd55f584a",
+          "implementationHash": "75db212e50e36a7c832740a9d815407d4f0c576392e30ce6e960a035a378f752",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-11-30",
+            "currency": "CNY",
+            "nav": 2.133845667795076,
+            "benchmarkNav": 2.1822829716193652,
+            "shares": {
+              "510300.SH": 0,
+              "512890.SH": 0.315574011748238,
+              "518880.SH": 0,
+              "511010.SH": 0.01231510793253349
+            },
+            "cash": 0,
+            "cashByCurrency": {
+              "CNY": 0
+            },
+            "settledCash": {
+              "CNY": 0
+            },
+            "receivables": [],
+            "closes": {
+              "510300.SH": 4.183,
+              "512890.SH": 1.241,
+              "518880.SH": 7.442,
+              "511010.SH": 141.47
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-11-30T01:30:00.000Z",
+            "sessionCloseAt": "2026-11-30T07:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "510300.SH": 0,
+                "512890.SH": 0.182932805536068,
+                "518880.SH": 0,
+                "511010.SH": 0.8170671944639321
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": null,
+          "hash": "51be82b3df5a6708e08d835e7aa371f28d5fc59028d3d3415593f6970384b74f"
+        },
+        {
+          "segment": 2,
+          "segmentReason": "missed_sessions",
+          "date": "2026-12-07",
+          "observedAt": "2026-12-07T08:03:53.107Z",
+          "sourceAsOf": "2026-12-07T08:03:52.190Z",
+          "gapDate": null,
+          "modelHash": "4528a95ee0a8d63a7906683dbc6b083b4bd685f26aa57622eebe306bd55f584a",
+          "implementationHash": "75db212e50e36a7c832740a9d815407d4f0c576392e30ce6e960a035a378f752",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-07",
+            "currency": "CNY",
+            "nav": 2.131155944004987,
+            "benchmarkNav": 2.1196786310517526,
+            "shares": {
+              "510300.SH": 0,
+              "512890.SH": 0.31442833436150625,
+              "518880.SH": 0,
+              "511010.SH": 0.012271449930381293
+            },
+            "cash": 0,
+            "cashByCurrency": {
+              "CNY": 0
+            },
+            "settledCash": {
+              "CNY": 0
+            },
+            "receivables": [],
+            "closes": {
+              "510300.SH": 4.063,
+              "512890.SH": 1.249,
+              "518880.SH": 7.663,
+              "511010.SH": 141.665
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-07T01:30:00.000Z",
+            "sessionCloseAt": "2026-12-07T07:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "510300.SH": 0,
+                "512890.SH": 0.18291418203983995,
+                "518880.SH": 0,
+                "511010.SH": 0.8170858179601601
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "51be82b3df5a6708e08d835e7aa371f28d5fc59028d3d3415593f6970384b74f",
+          "hash": "7cfb98ce15f21c226437725444978fcaf187a142b76d3e3a5e9b4f502f1a8c50"
+        },
+        {
+          "segment": 3,
+          "segmentReason": "version_changed",
+          "date": "2026-12-07",
+          "observedAt": "2026-12-07T12:13:56.388Z",
+          "sourceAsOf": "2026-12-07T12:13:55.595Z",
+          "gapDate": null,
+          "modelHash": "9e8849b66c78c9f179b3d79223ddc2f9fc86843f77886ca22db4d4656fe01668",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-07",
+            "currency": "CNY",
+            "nav": 2.112910042562083,
+            "benchmarkNav": 2.1196786310517526,
+            "shares": {
+              "510300.SH": 0,
+              "512890.SH": 0.3117363547268132,
+              "518880.SH": 0,
+              "511010.SH": 0.01216638785520978
+            },
+            "cash": 0,
+            "cashByCurrency": {
+              "CNY": 0
+            },
+            "settledCash": {
+              "CNY": 0
+            },
+            "receivables": [],
+            "closes": {
+              "510300.SH": 4.063,
+              "512890.SH": 1.249,
+              "518880.SH": 7.663,
+              "511010.SH": 141.665
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-07T01:30:00.000Z",
+            "sessionCloseAt": "2026-12-07T07:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "510300.SH": 0,
+                "512890.SH": 0.18291418203983995,
+                "518880.SH": 0,
+                "511010.SH": 0.8170858179601601
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "7cfb98ce15f21c226437725444978fcaf187a142b76d3e3a5e9b4f502f1a8c50",
+          "hash": "98bcf3596cb1596b050977843829df39f3b02115bbf9e48160b7d0cb3a52342e"
+        },
+        {
+          "segment": 4,
+          "segmentReason": "history_revised",
+          "date": "2026-12-07",
+          "observedAt": "2026-12-07T12:25:51.085Z",
+          "sourceAsOf": "2026-12-07T12:25:50.348Z",
+          "gapDate": null,
+          "modelHash": "9e8849b66c78c9f179b3d79223ddc2f9fc86843f77886ca22db4d4656fe01668",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-07",
+            "currency": "CNY",
+            "nav": 2.136686461917457,
+            "benchmarkNav": 2.1196786310517526,
+            "shares": {
+              "510300.SH": 0,
+              "512890.SH": 0.3152443007107854,
+              "518880.SH": 0,
+              "511010.SH": 0.012303295311683803
+            },
+            "cash": 0,
+            "cashByCurrency": {
+              "CNY": 0
+            },
+            "settledCash": {
+              "CNY": 0
+            },
+            "receivables": [],
+            "closes": {
+              "510300.SH": 4.063,
+              "512890.SH": 1.249,
+              "518880.SH": 7.663,
+              "511010.SH": 141.665
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-07T01:30:00.000Z",
+            "sessionCloseAt": "2026-12-07T07:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "510300.SH": 0,
+                "512890.SH": 0.18291418203983995,
+                "518880.SH": 0,
+                "511010.SH": 0.8170858179601601
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "98bcf3596cb1596b050977843829df39f3b02115bbf9e48160b7d0cb3a52342e",
+          "hash": "d4b21b56706bd872ffc93f2a3618ed071f0688564fb0a9471583255cdb394b25"
+        },
+        {
+          "segment": 5,
+          "segmentReason": "history_revised",
+          "date": "2026-12-07",
+          "observedAt": "2026-12-08T10:19:23.306Z",
+          "sourceAsOf": "2026-12-08T10:19:22.563Z",
+          "gapDate": null,
+          "modelHash": "9e8849b66c78c9f179b3d79223ddc2f9fc86843f77886ca22db4d4656fe01668",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-07",
+            "currency": "CNY",
+            "nav": 2.1367016597304542,
+            "benchmarkNav": 2.121974123539232,
+            "shares": {
+              "510300.SH": 0,
+              "512890.SH": 0.3152831533558426,
+              "518880.SH": 0,
+              "511010.SH": 0.012303060044393513
+            },
+            "cash": 0,
+            "cashByCurrency": {
+              "CNY": 0
+            },
+            "settledCash": {
+              "CNY": 0
+            },
+            "receivables": [],
+            "closes": {
+              "510300.SH": 4.0674,
+              "512890.SH": 1.249,
+              "518880.SH": 7.663,
+              "511010.SH": 141.665
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-07T01:30:00.000Z",
+            "sessionCloseAt": "2026-12-07T07:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "510300.SH": 0,
+                "512890.SH": 0.18292173038582188,
+                "518880.SH": 0,
+                "511010.SH": 0.8170782696141782
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "d4b21b56706bd872ffc93f2a3618ed071f0688564fb0a9471583255cdb394b25",
+          "hash": "c96f5e2a0e26c06a1c8c52512b680020c87c32f51db393c0976b0d8e579faa8f"
+        },
+        {
+          "segment": 6,
+          "segmentReason": "late_freeze",
+          "date": "2026-12-08",
+          "observedAt": "2026-12-08T10:59:52.467Z",
+          "sourceAsOf": "2026-12-08T10:59:51.663Z",
+          "gapDate": null,
+          "modelHash": "9e8849b66c78c9f179b3d79223ddc2f9fc86843f77886ca22db4d4656fe01668",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-08",
+            "currency": "CNY",
+            "nav": 2.1369523173391407,
+            "benchmarkNav": 2.132721202003339,
+            "shares": {
+              "510300.SH": 0,
+              "512890.SH": 0.3152831533558426,
+              "518880.SH": 0,
+              "511010.SH": 0.012303060044393513
+            },
+            "cash": 0,
+            "cashByCurrency": {
+              "CNY": 0
+            },
+            "settledCash": {
+              "CNY": 0
+            },
+            "receivables": [],
+            "closes": {
+              "510300.SH": 4.088,
+              "512890.SH": 1.248,
+              "518880.SH": 7.72,
+              "511010.SH": 141.711
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-08T01:30:00.000Z",
+            "sessionCloseAt": "2026-12-08T07:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "510300.SH": 0,
+                "512890.SH": 0.18292173038582188,
+                "518880.SH": 0,
+                "511010.SH": 0.8170782696141782
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "c96f5e2a0e26c06a1c8c52512b680020c87c32f51db393c0976b0d8e579faa8f",
+          "hash": "fce7da3fb6caeb64053bb121f73cb4397980f2e18e5a56c9d20bb29782087dfc"
+        },
+        {
+          "segment": 7,
+          "segmentReason": "history_revised",
+          "date": "2026-12-08",
+          "observedAt": "2026-12-08T16:45:59.942Z",
+          "sourceAsOf": "2026-12-08T16:45:58.653Z",
+          "gapDate": null,
+          "modelHash": "9e8849b66c78c9f179b3d79223ddc2f9fc86843f77886ca22db4d4656fe01668",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-08",
+            "currency": "CNY",
+            "nav": 2.1404784562848156,
+            "benchmarkNav": 2.132721202003339,
+            "shares": {
+              "510300.SH": 0,
+              "512890.SH": 0.33774506893192746,
+              "518880.SH": 0,
+              "511010.SH": 0.012130128291083756
+            },
+            "cash": 0,
+            "cashByCurrency": {
+              "CNY": 0
+            },
+            "settledCash": {
+              "CNY": 0
+            },
+            "receivables": [],
+            "closes": {
+              "510300.SH": 4.088,
+              "512890.SH": 1.248,
+              "518880.SH": 7.72,
+              "511010.SH": 141.711
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-08T01:30:00.000Z",
+            "sessionCloseAt": "2026-12-08T07:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "510300.SH": 0,
+                "512890.SH": 0.19737778846329773,
+                "518880.SH": 0,
+                "511010.SH": 0.8026222115367023
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "fce7da3fb6caeb64053bb121f73cb4397980f2e18e5a56c9d20bb29782087dfc",
+          "hash": "9e41a5c7e9d11ae507ff9f312a266d0420c0050f7bf6d375651efc4aef38f385"
+        },
+        {
+          "segment": 8,
+          "segmentReason": "missed_sessions",
+          "date": "2026-12-11",
+          "observedAt": "2026-12-12T13:28:54.907Z",
+          "sourceAsOf": "2026-12-12T13:28:54.179Z",
+          "gapDate": null,
+          "modelHash": "9e8849b66c78c9f179b3d79223ddc2f9fc86843f77886ca22db4d4656fe01668",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-11",
+            "currency": "CNY",
+            "nav": 2.138727148898111,
+            "benchmarkNav": 2.1217654424040067,
+            "shares": {
+              "510300.SH": 0,
+              "512890.SH": 0.31526716774659,
+              "518880.SH": 0,
+              "511010.SH": 0.01230364571261005
+            },
+            "cash": 0,
+            "cashByCurrency": {
+              "CNY": 0
+            },
+            "settledCash": {
+              "CNY": 0
+            },
+            "receivables": [],
+            "closes": {
+              "510300.SH": 4.067,
+              "512890.SH": 1.245,
+              "518880.SH": 7.473,
+              "511010.SH": 141.927
+            },
+            "fx": null,
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-11T01:30:00.000Z",
+            "sessionCloseAt": "2026-12-11T07:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "510300.SH": 0,
+                "512890.SH": 0.18289962779651525,
+                "518880.SH": 0,
+                "511010.SH": 0.8171003722034849
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "9e41a5c7e9d11ae507ff9f312a266d0420c0050f7bf6d375651efc4aef38f385",
+          "hash": "92031858aa0b4c44bdadb849fd998f4d8d14006d80b83abcfaf4f4d0135cce46"
+        }
+      ]
+    },
+    "AW_GLOBAL_TREND": {
+      "entries": [
+        {
+          "segment": 1,
+          "segmentReason": "initial",
+          "date": "2026-11-27",
+          "observedAt": "2026-12-02T11:01:33.431Z",
+          "sourceAsOf": "2026-12-02T11:01:29.744Z",
+          "gapDate": null,
+          "modelHash": "d337e3efc52d981a191466e01b0d52dae93db614c2a348e6713c1733d2769295",
+          "implementationHash": "75db212e50e36a7c832740a9d815407d4f0c576392e30ce6e960a035a378f752",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-11-27",
+            "currency": "CNY",
+            "nav": 2.5402857302386748,
+            "benchmarkNav": 5.36394622590564,
+            "shares": {
+              "VOO.US": 0.0000956538922628257,
+              "QQQ.US": 0,
+              "512890.SH": 0.4114107032710272,
+              "518880.SH": 0,
+              "511010.SH": 0.011314743373116548
+            },
+            "cash": 0.002069167835092353,
+            "cashByCurrency": {
+              "CNY": 0.0010470623896193145,
+              "USD": 0.00015359898735527872
+            },
+            "settledCash": {
+              "CNY": 0.0010470623896193145,
+              "USD": 0.00015359898735527872
+            },
+            "receivables": [],
+            "closes": {
+              "VOO.US": 669.79,
+              "QQQ.US": 650.99,
+              "512890.SH": 1.247,
+              "518880.SH": 7.441,
+              "511010.SH": 141.3072
+            },
+            "fx": {
+              "pair": "USDCNY",
+              "source": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY.EUR.SP00.A",
+              "openDate": "2026-11-26",
+              "openRate": 6.660227790432802,
+              "closeDate": "2026-11-27",
+              "closeRate": 6.654376197864379
+            },
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-11-27T01:30:00.000Z",
+            "sessionCloseAt": "2026-11-27T18:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "VOO.US": 0.1743422152312121,
+                "QQQ.US": 0,
+                "512890.SH": 0.19989315860582327,
+                "518880.SH": 0,
+                "511010.SH": 0.6257646261629646
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": null,
+          "hash": "3e2fa59457ea9b71760e24ac6ced79cee545213be5d9740e9477769c9e5b3b51"
+        },
+        {
+          "segment": 2,
+          "segmentReason": "history_revised",
+          "date": "2026-11-27",
+          "observedAt": "2026-12-07T08:03:53.107Z",
+          "sourceAsOf": "2026-12-07T08:03:52.190Z",
+          "gapDate": null,
+          "modelHash": "d337e3efc52d981a191466e01b0d52dae93db614c2a348e6713c1733d2769295",
+          "implementationHash": "75db212e50e36a7c832740a9d815407d4f0c576392e30ce6e960a035a378f752",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-11-27",
+            "currency": "CNY",
+            "nav": 2.5403352686271434,
+            "benchmarkNav": 5.36394622590564,
+            "shares": {
+              "VOO.US": 0.0000956557978736123,
+              "QQQ.US": 0,
+              "512890.SH": 0.41141890544763726,
+              "518880.SH": 0,
+              "511010.SH": 0.011314392718805256
+            },
+            "cash": 0.0020692025266477194,
+            "cashByCurrency": {
+              "CNY": 0.0010470716615297961,
+              "USD": 0.0001536028073444301
+            },
+            "settledCash": {
+              "CNY": 0.0010470716615297961,
+              "USD": 0.0001536028073444301
+            },
+            "receivables": [],
+            "closes": {
+              "VOO.US": 669.79,
+              "QQQ.US": 650.99,
+              "512890.SH": 1.247,
+              "518880.SH": 7.441,
+              "511010.SH": 141.3143
+            },
+            "fx": {
+              "pair": "USDCNY",
+              "source": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY.EUR.SP00.A",
+              "openDate": "2026-11-26",
+              "openRate": 6.660227790432802,
+              "closeDate": "2026-11-27",
+              "closeRate": 6.654376197864379
+            },
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-11-27T01:30:00.000Z",
+            "sessionCloseAt": "2026-11-27T18:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "VOO.US": 0.1743422152312121,
+                "QQQ.US": 0,
+                "512890.SH": 0.19989315860582327,
+                "518880.SH": 0,
+                "511010.SH": 0.6257646261629646
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "3e2fa59457ea9b71760e24ac6ced79cee545213be5d9740e9477769c9e5b3b51",
+          "hash": "132de9fd3a8dea462f3859056e683dc5fb1a2dfefbcc79a56f1dd6e7629ebf63"
+        },
+        {
+          "segment": 3,
+          "segmentReason": "version_changed",
+          "date": "2026-12-04",
+          "observedAt": "2026-12-07T12:13:56.388Z",
+          "sourceAsOf": "2026-12-07T12:13:55.595Z",
+          "gapDate": null,
+          "modelHash": "9be0fe1abca121b55b048649fd9193b986097e8dd5594304deec5605235a8429",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-04",
+            "currency": "CNY",
+            "nav": 2.54349308598087,
+            "benchmarkNav": 5.373640915092945,
+            "shares": {
+              "VOO.US": 0.00009565766014246876,
+              "QQQ.US": 0,
+              "512890.SH": 0.41142686502837217,
+              "518880.SH": 0,
+              "511010.SH": 0.011314280129571953
+            },
+            "cash": 0.0020716471529370513,
+            "cashByCurrency": {
+              "CNY": 0.0010471230536083706,
+              "USD": 0.00015358831901690628
+            },
+            "settledCash": {
+              "CNY": 0.0010471230536083706,
+              "USD": 0.00015358831901690628
+            },
+            "receivables": [],
+            "closes": {
+              "VOO.US": 669.37,
+              "QQQ.US": 654.41,
+              "512890.SH": 1.245,
+              "518880.SH": 7.428,
+              "511010.SH": 141.5976
+            },
+            "fx": {
+              "pair": "USDCNY",
+              "source": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY.EUR.SP00.A",
+              "openDate": "2026-12-03",
+              "openRate": 6.6587235614667035,
+              "closeDate": "2026-12-04",
+              "closeRate": 6.670586056846588
+            },
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-04T01:30:00.000Z",
+            "sessionCloseAt": "2026-12-04T21:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "VOO.US": 0.17434541151735233,
+                "QQQ.US": 0,
+                "512890.SH": 0.1998968233277125,
+                "518880.SH": 0,
+                "511010.SH": 0.6257577651549352
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "132de9fd3a8dea462f3859056e683dc5fb1a2dfefbcc79a56f1dd6e7629ebf63",
+          "hash": "1d0af1149dadf5df8509dd5185a08c79a7e5fd54b8b40732967c53acbf79148d"
+        },
+        {
+          "segment": 4,
+          "segmentReason": "history_revised",
+          "date": "2026-12-04",
+          "observedAt": "2026-12-07T17:35:11.909Z",
+          "sourceAsOf": "2026-12-07T17:35:11.190Z",
+          "gapDate": null,
+          "modelHash": "9be0fe1abca121b55b048649fd9193b986097e8dd5594304deec5605235a8429",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-04",
+            "currency": "CNY",
+            "nav": 2.5430602587189384,
+            "benchmarkNav": 5.373640915092945,
+            "shares": {
+              "VOO.US": 0.00009564138203918634,
+              "QQQ.US": 0,
+              "512890.SH": 0.4113568523499879,
+              "518880.SH": 0,
+              "511010.SH": 0.011312354773881322
+            },
+            "cash": 0.002071294619793133,
+            "cashByCurrency": {
+              "CNY": 0.0010469448642244767,
+              "USD": 0.00015356218281859652
+            },
+            "settledCash": {
+              "CNY": 0.0010469448642244767,
+              "USD": 0.00015356218281859652
+            },
+            "receivables": [],
+            "closes": {
+              "VOO.US": 669.37,
+              "QQQ.US": 654.41,
+              "512890.SH": 1.245,
+              "518880.SH": 7.428,
+              "511010.SH": 141.5976
+            },
+            "fx": {
+              "pair": "USDCNY",
+              "source": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY.EUR.SP00.A",
+              "openDate": "2026-12-03",
+              "openRate": 6.6587235614667035,
+              "closeDate": "2026-12-04",
+              "closeRate": 6.670586056846588
+            },
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-04T01:30:00.000Z",
+            "sessionCloseAt": "2026-12-04T21:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "VOO.US": 0.17434541151735233,
+                "QQQ.US": 0,
+                "512890.SH": 0.1998968233277125,
+                "518880.SH": 0,
+                "511010.SH": 0.6257577651549352
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "1d0af1149dadf5df8509dd5185a08c79a7e5fd54b8b40732967c53acbf79148d",
+          "hash": "db2b4f88b8d95dd8abbf9590cd7df7cbbf6068596be6f864c9ace2c8a0f18864"
+        },
+        {
+          "segment": 5,
+          "segmentReason": "late_freeze",
+          "date": "2026-12-07",
+          "observedAt": "2026-12-08T10:19:23.306Z",
+          "sourceAsOf": "2026-12-08T10:19:22.563Z",
+          "gapDate": null,
+          "modelHash": "9be0fe1abca121b55b048649fd9193b986097e8dd5594304deec5605235a8429",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-07",
+            "currency": "CNY",
+            "nav": 2.5410244686073287,
+            "benchmarkNav": 5.3177345465628525,
+            "shares": {
+              "VOO.US": 0.00009564138203918634,
+              "QQQ.US": 0,
+              "512890.SH": 0.4113568523499879,
+              "518880.SH": 0,
+              "511010.SH": 0.011312354773881322
+            },
+            "cash": 0.0020705467018932496,
+            "cashByCurrency": {
+              "CNY": 0.0010469448642244767,
+              "USD": 0.00015356218281859652
+            },
+            "settledCash": {
+              "CNY": 0.0010469448642244767,
+              "USD": 0.00015356218281859652
+            },
+            "receivables": [],
+            "closes": {
+              "VOO.US": 662.89,
+              "QQQ.US": 644.16,
+              "512890.SH": 1.249,
+              "518880.SH": 7.663,
+              "511010.SH": 141.665
+            },
+            "fx": {
+              "pair": "USDCNY",
+              "source": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY.EUR.SP00.A",
+              "openDate": "2026-12-04",
+              "openRate": 6.670586056846588,
+              "closeDate": "2026-12-07",
+              "closeRate": 6.665715600552232
+            },
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-07T01:30:00.000Z",
+            "sessionCloseAt": "2026-12-07T21:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "VOO.US": 0.17434541151735233,
+                "QQQ.US": 0,
+                "512890.SH": 0.1998968233277125,
+                "518880.SH": 0,
+                "511010.SH": 0.6257577651549352
+              },
+              "pending": [],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "db2b4f88b8d95dd8abbf9590cd7df7cbbf6068596be6f864c9ace2c8a0f18864",
+          "hash": "0c4be7c2387b94d501f21375fc2c40c15551fe1c935ca19180aec19c7113ce57"
+        },
+        {
+          "segment": 6,
+          "segmentReason": "late_freeze",
+          "date": "2026-12-08",
+          "observedAt": "2026-12-09T04:36:07.829Z",
+          "sourceAsOf": "2026-12-09T04:36:07.037Z",
+          "gapDate": null,
+          "modelHash": "9be0fe1abca121b55b048649fd9193b986097e8dd5594304deec5605235a8429",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-08",
+            "currency": "CNY",
+            "nav": 2.5435378988653623,
+            "benchmarkNav": 5.34797485018946,
+            "shares": {
+              "VOO.US": 0.00009564138203918634,
+              "QQQ.US": 0,
+              "512890.SH": 0.4113568523499879,
+              "518880.SH": 0,
+              "511010.SH": 0.011312354773881322
+            },
+            "cash": 0.0020717451919575426,
+            "cashByCurrency": {
+              "CNY": 0.0010469448642244767,
+              "USD": 0.00015356218281859652
+            },
+            "settledCash": {
+              "CNY": 0.0010469448642244767,
+              "USD": 0.00015356218281859652
+            },
+            "receivables": [],
+            "closes": {
+              "VOO.US": 665.88,
+              "QQQ.US": 649.73,
+              "512890.SH": 1.248,
+              "518880.SH": 7.72,
+              "511010.SH": 141.711
+            },
+            "fx": {
+              "pair": "USDCNY",
+              "source": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY.EUR.SP00.A",
+              "openDate": "2026-12-07",
+              "openRate": 6.665715600552232,
+              "closeDate": "2026-12-08",
+              "closeRate": 6.67352019177577
+            },
+            "trades": [],
+            "conversions": [],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-08T01:30:00.000Z",
+            "sessionCloseAt": "2026-12-08T21:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "VOO.US": 0.17434541151735233,
+                "QQQ.US": 0,
+                "512890.SH": 0.1998968233277125,
+                "518880.SH": 0,
+                "511010.SH": 0.6257577651549352
+              },
+              "pending": [],
+              "nextScheduled": true,
+              "nextTarget": {
+                "VOO.US": 0,
+                "QQQ.US": 0,
+                "512890.SH": 0.2378430489643261,
+                "518880.SH": 0,
+                "511010.SH": 0.7621569510356738
+              }
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "0c4be7c2387b94d501f21375fc2c40c15551fe1c935ca19180aec19c7113ce57",
+          "hash": "67174cde7170e35320d5c9a90e2da39cb1f6ab3a55f2e16b0a291e04c92fc88b"
+        },
+        {
+          "segment": 7,
+          "segmentReason": "missed_sessions",
+          "date": "2026-12-11",
+          "observedAt": "2026-12-12T13:28:54.907Z",
+          "sourceAsOf": "2026-12-12T13:28:54.179Z",
+          "gapDate": null,
+          "modelHash": "9be0fe1abca121b55b048649fd9193b986097e8dd5594304deec5605235a8429",
+          "implementationHash": "12fd0e59cc59ad315af13e3eae57eba8d6024a47ad78990075d6cf60024e2cd7",
+          "execution": {
+            "version": "scheduled-open-local-cash-v2",
+            "date": "2026-12-11",
+            "currency": "CNY",
+            "nav": 2.543412621324019,
+            "benchmarkNav": 5.213344479706345,
+            "shares": {
+              "VOO.US": 0,
+              "QQQ.US": 0,
+              "512890.SH": 0.411723242775967,
+              "518880.SH": 0,
+              "511010.SH": 0.011323750225795633
+            },
+            "cash": 0.42367128577144325,
+            "cashByCurrency": {
+              "CNY": 0.42367128577144325,
+              "USD": 0
+            },
+            "settledCash": {
+              "CNY": 0.42367128577144325,
+              "USD": 0
+            },
+            "receivables": [],
+            "closes": {
+              "VOO.US": 648.43,
+              "QQQ.US": 640.57,
+              "512890.SH": 1.245,
+              "518880.SH": 7.473,
+              "511010.SH": 141.927
+            },
+            "fx": {
+              "pair": "USDCNY",
+              "source": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+CNY.EUR.SP00.A",
+              "openDate": "2026-12-10",
+              "openRate": 6.672224781206817,
+              "closeDate": "2026-12-11",
+              "closeRate": 6.680591497227356
+            },
+            "trades": [],
+            "conversions": [
+              {
+                "from": "USD",
+                "to": "CNY",
+                "amount": 0.0634499546276793,
+                "received": 0.42367128577144325,
+                "fee": 0.00021194161369256792,
+                "rate": 6.680591497227356,
+                "fixDate": "2026-12-11"
+              }
+            ],
+            "sessionComplete": true,
+            "sessionOpenAt": "2026-12-11T01:30:00.000Z",
+            "sessionCloseAt": "2026-12-11T21:00:00.000Z",
+            "plan": {
+              "currentTarget": {
+                "VOO.US": 0,
+                "QQQ.US": 0,
+                "512890.SH": 0.2378430489643261,
+                "518880.SH": 0,
+                "511010.SH": 0.7621569510356738
+              },
+              "pending": [
+                "512890.SH",
+                "511010.SH"
+              ],
+              "nextScheduled": false,
+              "nextTarget": null
+            }
+          },
+          "nav": 100,
+          "oosNav": 100,
+          "bhNav": 100,
+          "regime": null,
+          "previousHash": "67174cde7170e35320d5c9a90e2da39cb1f6ab3a55f2e16b0a291e04c92fc88b",
+          "hash": "146326f3fe094de8363ce207720770d41c2f35256eea46e71186c0573460fd72"
+        }
+      ]
+    }
+  }
+}
