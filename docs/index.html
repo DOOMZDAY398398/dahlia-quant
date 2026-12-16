@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dahlia Market Desk · Quantitative Research &amp; Risk Showcase</title>
+  <style>
+    :root { --bg: #0b1220; --card: #111c30; --border: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #2dd4bf; --blue: #38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.65 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    main { max-width: 1020px; margin: 0 auto; padding: 36px 20px 64px; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 28px; }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    h1 { font-size: clamp(24px, 3.6vw, 36px); margin: 8px 0 10px; line-height: 1.2; }
+    p.lead { color: var(--muted); max-width: 800px; margin: 0 0 18px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; }
+    .btn-primary { background: var(--accent); color: #042f2e; }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid #334155; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 24px; }
+    .card h2 { font-size: 17px; margin: 0 0 12px; }
+    .card img { width: 100%; height: auto; border-radius: 10px; display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .mini { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .mini h3 { margin: 0 0 8px; font-size: 15px; color: var(--accent); }
+    .mini p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    footer { color: #64748b; font-size: 13px; border-top: 1px solid var(--border); padding-top: 18px; }
+    footer a { color: var(--blue); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Independent Quantitative Finance Portfolio · v0.6.7 · Zero Dependencies</div>
+      <h1>Dahlia Market Desk: Anti-Leakage Backtester, Risk Engine &amp; Behavioral Attribution</h1>
+      <p class="lead">Built from scratch on Node.js 22.5+ (native ESM, built-in <code>node:sqlite</code> and <code>node:test</code>) with 31 core modules, 18 automated test suites (146 passing cloud CI tests), 12.8–14.8 year multi-market empirical studies, and strict simulation-only guardrails.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./Dahlia-Quant-Project-Portfolio.pdf">Download 1-Page Executive Brief (PDF) →</a>
+        <a class="btn btn-secondary" href="https://github.com/DOOMZDAY398398/dahlia-quant">View Source &amp; CI on GitHub</a>
+        <a class="btn btn-secondary" href="https://github.com/DOOMZDAY398398/sw2-multiplayer-ai-mlops">Companion Project: MLOps &amp; Multi-Agent Platform</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Empirical Backtest Summary, Stress Testing &amp; Risk Controls</h2>
+      <img src="./images/quant-overview.svg" alt="Dahlia Market Desk Quantitative Overview">
+    </section>
+
+    <div class="grid">
+      <div class="mini">
+        <h3>Anti-Leakage Statistical Validation</h3>
+        <p>Point-in-time universe filtering, next-day 09:00 margin visibility, 70/30 OOS ≥ 30 gate, 3-year Walk-Forward windows, trading-day clustered Block Bootstrap 95% CI, and safe JSON strategy DSL.</p>
+      </div>
+      <div class="mini">
+        <h3>Multi-Currency Ledger &amp; Risk (wᵀΣw)</h3>
+        <p>CNY/USD multi-currency accounting, A-share 100-share lots &amp; T+1 settlement locks, realistic fee schedules, HHI concentration, maximum drawdown, FX exposure, and covariance portfolio volatility.</p>
+      </div>
+      <div class="mini">
+        <h3>Behavioral Finance &amp; Pre-Registration</h3>
+        <p>Immutable pre-trade decision logs, opportunity-replacement detection, thesis-vs-market-luck attribution, and honest rejection of blue-chip swing prototypes that failed pre-registered thresholds.</p>
+      </div>
+    </div>
+
+    <footer>
+      Research &amp; paper-trading simulation showcase by <a href="https://github.com/DOOMZDAY398398">DOOMZDAY398398</a>. Does not execute live brokerage orders or store private credentials.
+    </footer>
+  </main>
+</body>
+</html>
