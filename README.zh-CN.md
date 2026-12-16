@@ -3,12 +3,18 @@
 [![CI](https://github.com/DOOMZDAY398398/dahlia-quant/actions/workflows/ci.yml/badge.svg)](https://github.com/DOOMZDAY398398/dahlia-quant/actions/workflows/ci.yml)
 ![Node.js](https://img.shields.io/badge/Node.js-22.5%2B%20(零第三方依赖)-339933?logo=node.js&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-22c55e)
+[![在线展示页](https://img.shields.io/badge/在线展示页-GitHub%20Pages-0ea5e9)](https://doomzday398398.github.io/dahlia-quant/)
+[![1页英文简报 PDF](https://img.shields.io/badge/1页英文简报-PDF-f97316)](docs/Dahlia-Quant-Project-Portfolio.pdf)
 
-[English README](README.md)
+[English README](README.md) · [在线展示页](https://doomzday398398.github.io/dahlia-quant/) · [1 页英文简报 PDF](docs/Dahlia-Quant-Project-Portfolio.pdf)
 
 > **独立量化研究与模拟仓系统（v0.6.7）**：基于 **Node.js >= 22.5.0 原生 ESM + 内置 `node:sqlite` + `node:test`** 从零构建，**零第三方 npm 依赖**。核心聚焦于防未来函数统计回测、多币种组合风控、行为金融归因与可复现模拟盘演练。
 >
 > *免责声明*：本项目仅用于量化研究、统计回测与离线模拟仓教学演示，**不执行任何实盘券商下单**，不包含真实账户凭据或个人财务隐私数据。
+
+## 可视化总览：12.8–14.8 年多市场实证回测与风控矩阵
+
+![Dahlia Market Desk 量化实证与风控总览](docs/images/quant-overview.svg)
 
 ---
 
