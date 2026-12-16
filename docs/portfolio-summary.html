@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Independent Project Portfolio — Dahlia Market Desk (Quantitative Research &amp; Risk Engine)</title>
+  <style>
+    @page { size: A4; margin: 8mm 10mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #0f172a; font: 9pt/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #fff; }
+    .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0f766e; padding-bottom: 6px; margin-bottom: 8px; }
+    .title h1 { font-size: 14pt; margin: 0 0 2px; color: #0f172a; }
+    .title .sub { font-size: 8.4pt; color: #475569; }
+    .links { text-align: right; font-size: 8pt; color: #334155; line-height: 1.45; }
+    .links a { color: #0369a1; text-decoration: none; font-weight: 600; }
+    .summary { background: #f8fafc; border-left: 3px solid #14b8a6; padding: 6px 10px; margin-bottom: 8px; font-size: 8.6pt; color: #1e293b; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 8px; }
+    .kpi { border: 1px solid #cbd5e1; border-radius: 6px; padding: 5px 8px; }
+    .kpi .num { font-size: 12.5pt; font-weight: 800; color: #0f766e; line-height: 1.15; }
+    .kpi .lbl { font-size: 7.2pt; color: #64748b; text-transform: uppercase; letter-spacing: 0.02em; }
+    h2 { font-size: 10pt; margin: 7px 0 5px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 2px; }
+    .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .box { border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 8px; font-size: 8.3pt; }
+    .box strong { color: #0f172a; display: block; margin-bottom: 2px; font-size: 8.7pt; }
+    .box ul { margin: 0; padding-left: 14px; color: #334155; }
+    .box li { margin-bottom: 2px; }
+    .chart { margin: 6px 0 8px; }
+    .chart img { width: 100%; height: auto; border-radius: 6px; display: block; }
+    .footer { font-size: 7.5pt; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 5px; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">
+      <h1>Dahlia Market Desk — Quantitative Research, Risk Engine &amp; Backtester</h1>
+      <div class="sub"><strong>Independent Project Statement &amp; Technical Brief</strong> · Solo Developer · Version 0.6.7 · Node.js 22 (Zero Deps)</div>
+    </div>
+    <div class="links">
+      GitHub: <a href="https://github.com/DOOMZDAY398398/dahlia-quant">github.com/DOOMZDAY398398/dahlia-quant</a><br>
+      Showcase: <a href="https://doomzday398398.github.io/dahlia-quant/">doomzday398398.github.io/dahlia-quant</a>
+    </div>
+  </div>
+
+  <div class="summary">
+    <strong>Project Scope &amp; Role:</strong> Independently designed and engineered a zero-dependency quantitative research, multi-currency paper-trading ledger, and anti-leakage statistical backtesting platform on Node.js 22.5+ (native ESM, built-in <code>node:sqlite</code> &amp; <code>node:test</code>) with AI-assisted development. Focused on eliminating common retail backtesting flaws—lookahead leakage, survivorship bias, hindsight rewriting, and unverified p-hacking—while validating multi-market strategies across 12.8–14.8 years of history.
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="num">31 Modules</div><div class="lbl">Zero External npm Dependencies</div></div>
+    <div class="kpi"><div class="num">146 Tests</div><div class="lbl">18 Suites · Cloud CI Passing</div></div>
+    <div class="kpi"><div class="num">14.8 Years</div><div class="lbl">US / CN / Global Backtest Span</div></div>
+    <div class="kpi"><div class="num">0.96 Sharpe</div><div class="lbl">Global All-Weather (9.07% DD)</div></div>
+  </div>
+
+  <div class="pillars">
+    <div class="box">
+      <strong>1. Anti-Leakage Statistical Backtester (<code>app/market/strategy/</code>)</strong>
+      <ul>
+        <li>Point-in-time universe filters delisted/ST/future records and enforces next-day 09:00 visibility on margin-balance series.</li>
+        <li>70/30 split with OOS ≥ 30 trade gate, 3-year Walk-Forward rolling windows, trading-day clustered Block Bootstrap 95% CI, cost stress matrices &amp; safe JSON strategy DSL (no <code>eval</code>).</li>
+      </ul>
+    </div>
+    <div class="box">
+      <strong>2. Multi-Currency Ledger &amp; Risk Engine (<code>app/market/portfolio/</code>)</strong>
+      <ul>
+        <li>CNY/USD multi-currency cash &amp; FX conversion, A-share 100-share lots, T+1 settlement locks, realistic fees &amp; transactional migrations.</li>
+        <li>Computes HHI concentration, maximum drawdown, FX exposure, covariance portfolio volatility (<code>wᵀΣw</code>), and 5% capital drawdown circuit breakers.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <strong>3. Behavioral Finance &amp; Hypothesis Tracking (<code>behavior/</code>, <code>research/</code>)</strong>
+      <ul>
+        <li>Captures immutable pre-trade portfolio weights &amp; forward thesis at execution; retrospective notes append without overwriting original rationale.</li>
+        <li>Detects opportunity-replacement trades, tests 4 competing exit hypotheses, separates thesis realization from market beta luck, and tracks falsifiable research cards.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <strong>4. Scientific Honesty &amp; Fault-Isolated Runtime</strong>
+      <ul>
+        <li>Pre-registered research protocols written before computing outcomes; blue-chip swing prototypes failing sequential validation were transparently rejected rather than overfit.</li>
+        <li>Multi-source circuit-breaker failover, read-only broker locks (<code>SIMULATE</code> only), and 18 cloud-verified test suites including hand-verified mathematical identities.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Verified Empirical Research &amp; Stress-Test Summary (2012–2026)</h2>
+  <div class="chart">
+    <img src="./images/quant-overview.svg" alt="Dahlia Market Desk Quantitative Overview">
+  </div>
+
+  <div class="footer">
+    <span>Verification: Automated GitHub Actions CI passes 18 test suites (146 passing tests) + offline audit demo on Node.js 22.</span>
+    <span>Disclaimer: Research &amp; paper-trading simulation only; no live brokerage orders or private credentials.</span>
+  </div>
+</body>
+</html>
