@@ -23,7 +23,11 @@ test('代理以同日锚点拼接，代理历史收益保真且未来价格不�
   assert.deepEqual(primary[0], row('2020-01-03',24));
 });
 
-test('真实缓存代理回测扩展历史，滚动与压力情景基于逐日净值重跑', () => {
+test('真实缓存代理回测扩展历史，滚动与压力情景基于逐日净值重跑', (t) => {
+  if (!fs.existsSync(path.join(root, 'data/golden_triangle_cache.sqlite'))) {
+    t.skip('Optional local market cache SQLite not present in CI checkout');
+    return;
+  }
   const data = readAllWeatherDashboardData({ root, asOfMs: Date.parse('2026-12-01T12:00:00Z') });
   for (const id of ['AW_CN_TREND','AW_GLOBAL_TREND']) {
     const s = data.strategies[id];
