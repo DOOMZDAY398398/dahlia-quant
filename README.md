@@ -4,12 +4,20 @@
 ![Node.js](https://img.shields.io/badge/Node.js-22.5%2B%20(Zero%20Deps)-339933?logo=node.js&logoColor=white)
 ![SQLite](https://img.shields.io/badge/Storage-Built--in%20node%3Asqlite-003B57)
 ![License](https://img.shields.io/badge/License-MIT-22c55e)
+[![Live Showcase](https://img.shields.io/badge/Live%20Showcase-GitHub%20Pages-0ea5e9)](https://doomzday398398.github.io/dahlia-quant/)
+[![1-Page Brief PDF](https://img.shields.io/badge/1--Page%20Brief-PDF-f97316)](docs/Dahlia-Quant-Project-Portfolio.pdf)
 
-[中文说明 (Chinese README)](README.zh-CN.md)
+[中文说明 (Chinese README)](README.zh-CN.md) · [Interactive Web Showcase](https://doomzday398398.github.io/dahlia-quant/) · [1-Page Executive Brief (PDF)](docs/Dahlia-Quant-Project-Portfolio.pdf)
 
 > **Independent Quantitative Research & Paper-Trading Platform (v0.6.7)** — Built from scratch with **zero third-party npm dependencies** (native Node.js 22.5+ ESM, built-in `node:sqlite` and `node:test`). Designed to enforce institutional-grade anti-lookahead statistical validation, multi-currency portfolio risk analytics, and behavioral trade attribution.
 >
 > *Disclaimer:* This repository is an independent quantitative research, statistical backtesting, and paper-trading simulation system. It does **not** execute live brokerage orders, contains no brokerage credentials or private user data, and is intended strictly for research and educational demonstration.
+
+---
+
+## Visual Overview: Empirical Backtests, Stress Regimes & Risk Guardrails
+
+![Dahlia Market Desk Quantitative Overview](docs/images/quant-overview.svg)
 
 ---
 
